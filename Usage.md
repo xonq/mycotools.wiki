@@ -8,76 +8,83 @@ dependent on the MycotoolsDB, so there is no guarantee that these scripts will
 work with external files. 
 
 Why the dependency on MycotoolsDB? Because bioinformatics file formats need systematic, 
-uniform curation. [See here for more](https://github.com/xonq/mycotools/blob/master/MTDB.md)
+uniform curation. [See here for more](https://github.com/xonq/mycotools/wiki/MTDB)
 
 <br /><br />
 
-# USAGE GUIDE
-**Table of Contents**
-
-<br />
-
+# TABLE OF CONTENTS
 
 - **MYCOTOOLSDB TOOLS**
-	- [Initializing *de novo* MycotoolsDB](https://github.com/xonq/mycotools/blob/master/USAGE.md#de-novo-initialization)
-        - [Initializing reference MycotoolsDB](https://github.com/xonq/mycotools/blob/master/USAGE.md#reference-initialization)
-        - [Initializing from local genomes](https://github.com/xonq/mycotools/blob/master/USAGE.md#local-initialization)
-	- [Updating MycotoolsDB](https://github.com/xonq/mycotools/blob/master/USAGE.md#updating)
-	- [Connecting to the database](https://github.com/xonq/mycotools/blob/master/USAGE.md#interfacing)
-	- [Managing the database](https://github.com/xonq/mycotools/blob/master/USAGE.md#managing)
-	- [Querying the database](https://github.com/xonq/mycotools/blob/master/USAGE.md#querying)
-	- [Creating modular databases](https://github.com/xonq/mycotools/blob/master/USAGE.md#creating-modular-databases)
-	- [Acquiring database files / file paths](https://github.com/xonq/mycotools/blob/master/USAGE.md#acquiring-database-files)
-	- [Adding local genomes to the database](https://github.com/xonq/mycotools/blob/master/USAGE.md#adding-local-genomes)
-	- [Substitute organism name for MycotoolsDB organism code](https://github.com/xonq/mycotools/blob/master/USAGE.md#ome2namepy)
+	- [Initializing *de novo* MycotoolsDB](https://github.com/xonq/mycotools/wiki/USAGE#de-novo-initialization)
+        - [Initializing reference MycotoolsDB](https://github.com/xonq/mycotools/wiki/USAGE#reference-initialization)
+        - [Initializing from local genomes](https://github.com/xonq/mycotools/wiki/USAGE#local-initialization)
+	- [Updating MycotoolsDB](https://github.com/xonq/mycotools/wiki/USAGE#updating)
+	- [Connecting to the database](https://github.com/xonq/mycotools/wiki/USAGE#interfacing)
+	- [Managing the database](https://github.com/xonq/mycotools/wiki/USAGE#managing)
+	- [Querying the database](https://github.com/xonq/mycotools/wiki/USAGE#querying)
+	- [Creating modular databases](https://github.com/xonq/mycotools/wiki/USAGE#creating-modular-databases)
+	- [Acquiring database files / file paths](https://github.com/xonq/mycotools/wiki/USAGE#acquiring-database-files)
+	- [Adding local genomes to the database](https://github.com/xonq/mycotools/wiki/USAGE#adding-local-genomes)
+	- [Substitute organism name for MycotoolsDB organism code](https://github.com/xonq/mycotools/wiki/USAGE#ome2namepy)
 
 <br />
 
 
 - **SEQUENCE DATA**
-	- [Downloading from NCBI / JGI](https://github.com/xonq/mycotools/blob/master/USAGE.md#downloading-files)
-	- [Sequence data statistics](https://github.com/xonq/mycotools/blob/master/USAGE.md#sequence-data-statistics)
-	- [Grabbing accessions](https://github.com/xonq/mycotools/blob/master/USAGE.md#grab-accessions)
-	- [Grabbing full GenBank](https://github.com/xonq/mycotools/blob/master/USAGE.md#full-genome-genbanks)
-	- [Extract fasta coordinates](https://github.com/xonq/mycotools/blob/master/USAGE.md#fasta-coordinates)
-	- [Grabbing loci](https://github.com/xonq/mycotools/blob/master/USAGE.md#grab-loci)
-	- [GFF to sequence](https://github.com/xonq/mycotools/blob/master/USAGE.md#gene-coordinates-to-sequences)
-	- [Curating annotation](https://github.com/xonq/mycotools/blob/master/USAGE.md#curate-annotation)
-	- [Adding corrected gene models](https://github.com/xonq/mycotools/blob/master/USAGE.md#adding-corrected-gene-models)
-	- [Visualizing loci](https://github.com/xonq/mycotools/blob/master/USAGE.md#visualizing-loci)
+	- [Downloading from NCBI / JGI](https://github.com/xonq/mycotools/wiki/USAGE#downloading-files)
+	- [Sequence data statistics](https://github.com/xonq/mycotools/wiki/USAGE#sequence-data-statistics)
+	- [Grabbing accessions](https://github.com/xonq/mycotools/wiki/USAGE#grab-accessions)
+	- [Grabbing full GenBank](https://github.com/xonq/mycotools/wiki/USAGE#full-genome-genbanks)
+	- [Extract fasta coordinates](https://github.com/xonq/mycotools/wiki/USAGE#fasta-coordinates)
+	- [Grabbing loci](https://github.com/xonq/mycotools/wiki/USAGE#grab-loci)
+	- [GFF to sequence](https://github.com/xonq/mycotools/wiki/USAGE#gene-coordinates-to-sequences)
+	- [Curating annotation](https://github.com/xonq/mycotools/wiki/USAGE#curate-annotation)
+	- [Adding corrected gene models](https://github.com/xonq/mycotools/wiki/USAGE#adding-corrected-gene-models)
+	- [Visualizing loci](https://github.com/xonq/mycotools/wiki/USAGE#visualizing-loci)
 <br />
 
 
 - **EVOLUTIONARY ANALYSES**
-	- [MycotoolsDB BLAST/HMM](https://github.com/xonq/mycotools/blob/master/USAGE.md#homolog-search-mycotoolsdb)
-    - [Homology Group, Single-copy ortholog, and pangenome circumscription](https://github.com/xonq/mycotools/blob/master/USAGE.md#homology-group-single-copy-ortholog-and-near-single-copy-homology-group-circumscription)
-	- [Fasta to tree](https://github.com/xonq/mycotools/blob/master/USAGE.md#tree-building)
-	- [Sequence clustering](https://github.com/xonq/mycotools/blob/master/USAGE.md#sequence-clustering)
-	- [Gene cluster phylogenetic analysis](https://github.com/xonq/mycotools/blob/master/USAGE.md#crappy)
+	- [MycotoolsDB BLAST/HMM](https://github.com/xonq/mycotools/wiki/USAGE#homolog-search-mycotoolsdb)
+    - [Homology Group, Single-copy ortholog, and pangenome circumscription](https://github.com/xonq/mycotools/wiki/USAGE#homology-group-single-copy-ortholog-and-near-single-copy-homology-group-circumscription)
+	- [Fasta to tree](https://github.com/xonq/mycotools/wiki/USAGE#tree-building)
+	- [Sequence clustering](https://github.com/xonq/mycotools/wiki/USAGE#sequence-clustering)
+	- [Gene cluster phylogenetic analysis](https://github.com/xonq/mycotools/wiki/USAGE#crappy)
 
 
 <br />
 
 - **MYCOTOOLS PIPELINES**
-    - [Mycotools pipelining principles](https://github.com/xonq/mycotools/blob/master/USAGE.md#shell-pipelining-with-mycotools)
-	- [Phylogenetic analysis](https://github.com/xonq/mycotools/blob/master/USAGE.md#phylogenetic-analysis)
+    - [Mycotools pipelining principles](https://github.com/xonq/mycotools/wiki/USAGE#shell-pipelining-with-mycotools)
+	- [Phylogenetic analysis](https://github.com/xonq/mycotools/wiki/USAGE#phylogenetic-analysis)
 
 
 <br />
 
-![Analysis_examples](https://github.com/xonq/mycotools/blob/master/misc/examples.png?raw=true)
+![Analysis_examples](https://github.com/xonq/mycotools/wiki/misc/examples.png?raw=true)
 
 ---
-
 
 
 <br /><br /><br />
 
 
+# GETTING STARTED
+Following installation, determine if you are a user seeking to use an existing
+MycotoolsDB or if you seek to administer a new MycotoolsDB. If you are a user,
+you can link with a preexisting central MycotoolsDB
+[interfacing](https://github.com/xonq/mycotools/wiki/USAGE#interfacing)
+with it. If you are an administrator, proceed to
+[initialization](https://github.com/xonq/mycotools/wiki/USAGE#initilization).
+
+
+<br /><br />
+
+
 # MYCOTOOLSDB
 The following scripts interface with and manipulate MycotoolsDB (MTDB) `.mtdb`
 files. To learn more about MycotoolsDB and the `.mtdb` format standard, refer to
-[this guide](https://github.com/xonq/mycotools/blob/master/MTDB.md).
+[this guide](https://github.com/xonq/mycotools/wiki/MTDB).
 
 <br /><br />
 
@@ -85,7 +92,7 @@ files. To learn more about MycotoolsDB and the `.mtdb` format standard, refer to
 ### mtdb update
 `mtdb update` is for initializing and building the primary MTDB; to interface with
 an established MTDB, see
-[interfacing](https://github.com/xonq/mycotools/blob/master/USAGE.md#interfacing)
+[interfacing](https://github.com/xonq/mycotools/wiki/USAGE#interfacing)
 
 ### De novo initialization
 #### FUNGI
@@ -107,7 +114,7 @@ mtdb update -i <INIT_DIRECTORY> -p
 #### HPC USAGE
 If you are using a job submission protocol, such as SLURM, you can encrypt you
 NCBI and JGI login information and pass the encryption password when submitting
-a job as [noted below](https://github.com/xonq/mycotools/blob/master/USAGE.md#managing).
+a job as [noted below](https://github.com/xonq/mycotools/wiki/USAGE#managing).
 
 
 #### SPECIFIC LINEAGES
@@ -135,7 +142,7 @@ To initialize a MycotoolsDB from a reference, appending necessary arguments:
 mtdb update -i <INIT_DIR> -r <REF.mtdb>
 ```
 
-If successful, a new MycotoolsDB will be initialized in `<INIT_DIR>`; to link back to any previously established MycotoolsDBs see how to [interface](https://github.com/xonq/mycotools/blob/master/USAGE.md#interfacing). 
+If successful, a new MycotoolsDB will be initialized in `<INIT_DIR>`; to link back to any previously established MycotoolsDBs see how to [interface](https://github.com/xonq/mycotools/wiki/USAGE#interfacing). 
 
 <br />
 
@@ -228,7 +235,7 @@ grep 'Psilocybe' $(mtdb)
 NOTE: `grep` may yield non-specific taxonomy results, e.g. `grep Athelia
 $(mtdb)` will not only yield the genus *Athelia*, but also all members of the
 family Atheliaceae. See
-[mtdb extract](https://github.com/xonq/mycotools/blob/master/USAGE.md#creating-modular-databases)
+[mtdb extract](https://github.com/xonq/mycotools/wiki/USAGE#creating-modular-databases)
 to extract based on taxonomy.
 
 <br /><br />
@@ -335,7 +342,7 @@ assemblyStats <ASSEMBLY.fa>
 annotationStats <ANNOTATION.gff3>
 ```
 
-To obtain a table of annotation statistics, [create a mycotoolsDB](https://github.com/xonq/mycotools/blob/master/USAGE.md#creating-modular-databases) file with the organisms of interest and run:
+To obtain a table of annotation statistics, [create a mycotoolsDB](https://github.com/xonq/mycotools/wiki/USAGE#creating-modular-databases) file with the organisms of interest and run:
 ```bash
 assemblyStats <MYCOTOOLSDB.mtdb>
 annotationStats <MYCOTOOLSDB.mtdb>
@@ -352,7 +359,7 @@ If you want to route the output to a file, simply redirect output by appending `
 These scripts input a MycotoolsDB or can be manually made as shown at the
 bottom of this section. Upon completion, they will output `predb.tsv` files
 that can be used to as a standard local genome metadata spreadsheet for 
-[adding local genomes to the primary MTDB](https://github.com/xonq/mycotools/blob/master/USAGE.md#adding-local-genomes).
+[adding local genomes to the primary MTDB](https://github.com/xonq/mycotools/wiki/USAGE#adding-local-genomes).
 
 Say you want to grab transcript information from a genus, *Aspergillus*. First, extract entries in the database that are within *Aspergillus*:
 ```bash
@@ -366,7 +373,7 @@ ncbiDwnld -i aspergillus.mtdb_ncbi -t
 ```
 
 To unzip all the files, run `gunzip <FILETYPE>/*.gz`. 
-To submit as a job (not recommended), you must create an encrypted MycotoolsDB passkey using [`mtdb manage`](https://github.com/xonq/mycotools/blob/master/USAGE.md#managing) and pass the password to stdin to these scripts.
+To submit as a job (not recommended), you must create an encrypted MycotoolsDB passkey using [`mtdb manage`](https://github.com/xonq/mycotools/wiki/USAGE#managing) and pass the password to stdin to these scripts.
 
 <br />
 
@@ -591,7 +598,7 @@ inference module.
 `fa2tree` will input a fasta file or directory of fasta files, trim, and
 generate trees. 
 
-Information on a complete [phylogenetic pipeline](https://github.com/xonq/mycotools/blob/master/USAGE.md#mycotools-pipelines) is elaborated below.
+Information on a complete [phylogenetic pipeline](https://github.com/xonq/mycotools/wiki/USAGE#mycotools-pipelines) is elaborated below.
 
 <br />
 

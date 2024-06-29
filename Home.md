@@ -1,11 +1,23 @@
 # MYCOTOOLS 
-Bring broadscale comparative genomics to the masses. 
+Mycotools facilitates automating large-scale comparative genomics through a
+standardized back-end database and software platform for acquiring, interfacing, and analyzing
+genome data. 
 
-Mycotools facilitates conducting large-scale comparative genomics through a
-standardized back-end platform for acquiring, interfacing, and analyzing
-genomic data. Mycotools can automatically generate/update a local database of
-publicly available genomes, and seamlessly integrates with locally generated
-genome data.
+## Mycotools Database
+Mycotools can automatically generate/update a local database of
+publicly available annotated genomes, and can include locally generated
+genome data. Genome data is stored in a central database with taxonomic and
+source metadata. These genomes are referenced in a primary tab-delimited Mycotools database
+(MTDB) metadata file, with each row corresponding to a genome and its metadata.
+This enables swift data acquisition, and a singular, scalable file input for
+analysis.
+
+## Mycotools Software
+The Mycotools software suite includes software for interfacing with the
+Mycotools database and modules that serve as building blocks for
+conducting and automating/pipelining comparative genomic analysis.
+
+
 
 <br />
 

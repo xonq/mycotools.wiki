@@ -1,11 +1,3 @@
-<p align="center">
-    <img
-        src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/pictogo.white.png"
-    >
-</p>
-
-<br /><br />
-
 # PURPOSE
 Bring broadscale comparative genomics to the masses. 
 
@@ -14,12 +6,6 @@ standardized back-end platform for acquiring, interfacing, and analyzing
 genomic data. Mycotools can automatically generate/update a local database of
 publicly available genomes, and seamlessly integrates with locally generated
 genome data.
-
-<p align="center">
-    <img
-        src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/mtdb.png"
-    >
-</p>
 
 <br />
 

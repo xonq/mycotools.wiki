@@ -196,9 +196,3 @@ may result with downstream scripts.
 <img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/primary/misc/ablogo.png">
 
 <br /><br /><br /><br /><br /><br /><br /><br /><br />
-
-# TODO
-
-- [x] unify protein id
-- [ ] add plant and animal functions
-- [ ] integrate alternative type fields

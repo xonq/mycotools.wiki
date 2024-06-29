@@ -732,5 +732,5 @@ or systematically truncate the dataset with 3 and reconstruct.
 - [x] add partition analysis tutorial
 - [ ] discuss output in crap
 - [ ] add bioreform
-- [ ] convert to wiki
+- [x] convert to wiki
 - [ ] add caveats to outputs of fa2clus, crap, etc

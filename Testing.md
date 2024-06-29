@@ -1,3 +1,6 @@
+# OVERVIEW
+
+This guide is a brief workshop to gain hands-on experience using Mycotools.
 The following commands were executed with respect to the reference MycotoolsDB
 contained within the `test/` directory of the [Mycotools
 repo](https://github.com/xonq/mycotools).
@@ -7,6 +10,7 @@ guide](https://github.com/xonq/mycotools/wiki/Usage).
 
 <br /><br />
 
+# WORKSHOP
 ## Installing the reference MycotoolsDB locally
 ```mtdb u -i <ANALYSIS_DIRECTORY> -r ust.mtdb```
 

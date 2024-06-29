@@ -12,55 +12,6 @@ uniform curation. [See here for more](https://github.com/xonq/mycotools/wiki/MTD
 
 <br /><br />
 
-# TABLE OF CONTENTS
-
-- **MYCOTOOLSDB TOOLS**
-	- [Initializing *de novo* MycotoolsDB](https://github.com/xonq/mycotools/wiki/USAGE#de-novo-initialization)
-        - [Initializing reference MycotoolsDB](https://github.com/xonq/mycotools/wiki/USAGE#reference-initialization)
-        - [Initializing from local genomes](https://github.com/xonq/mycotools/wiki/USAGE#local-initialization)
-	- [Updating MycotoolsDB](https://github.com/xonq/mycotools/wiki/USAGE#updating)
-	- [Connecting to the database](https://github.com/xonq/mycotools/wiki/USAGE#interfacing)
-	- [Managing the database](https://github.com/xonq/mycotools/wiki/USAGE#managing)
-	- [Querying the database](https://github.com/xonq/mycotools/wiki/USAGE#querying)
-	- [Creating modular databases](https://github.com/xonq/mycotools/wiki/USAGE#creating-modular-databases)
-	- [Acquiring database files / file paths](https://github.com/xonq/mycotools/wiki/USAGE#acquiring-database-files)
-	- [Adding local genomes to the database](https://github.com/xonq/mycotools/wiki/USAGE#adding-local-genomes)
-	- [Substitute organism name for MycotoolsDB organism code](https://github.com/xonq/mycotools/wiki/USAGE#ome2namepy)
-
-<br />
-
-
-- **SEQUENCE DATA**
-	- [Downloading from NCBI / JGI](https://github.com/xonq/mycotools/wiki/USAGE#downloading-files)
-	- [Sequence data statistics](https://github.com/xonq/mycotools/wiki/USAGE#sequence-data-statistics)
-	- [Grabbing accessions](https://github.com/xonq/mycotools/wiki/USAGE#grab-accessions)
-	- [Grabbing full GenBank](https://github.com/xonq/mycotools/wiki/USAGE#full-genome-genbanks)
-	- [Extract fasta coordinates](https://github.com/xonq/mycotools/wiki/USAGE#fasta-coordinates)
-	- [Grabbing loci](https://github.com/xonq/mycotools/wiki/USAGE#grab-loci)
-	- [GFF to sequence](https://github.com/xonq/mycotools/wiki/USAGE#gene-coordinates-to-sequences)
-	- [Curating annotation](https://github.com/xonq/mycotools/wiki/USAGE#curate-annotation)
-	- [Adding corrected gene models](https://github.com/xonq/mycotools/wiki/USAGE#adding-corrected-gene-models)
-	- [Visualizing loci](https://github.com/xonq/mycotools/wiki/USAGE#visualizing-loci)
-<br />
-
-
-- **EVOLUTIONARY ANALYSES**
-	- [MycotoolsDB BLAST/HMM](https://github.com/xonq/mycotools/wiki/USAGE#homolog-search-mycotoolsdb)
-    - [Homology Group, Single-copy ortholog, and pangenome circumscription](https://github.com/xonq/mycotools/wiki/USAGE#homology-group-single-copy-ortholog-and-near-single-copy-homology-group-circumscription)
-	- [Fasta to tree](https://github.com/xonq/mycotools/wiki/USAGE#tree-building)
-	- [Sequence clustering](https://github.com/xonq/mycotools/wiki/USAGE#sequence-clustering)
-	- [Gene cluster phylogenetic analysis](https://github.com/xonq/mycotools/wiki/USAGE#crappy)
-
-
-<br />
-
-- **MYCOTOOLS PIPELINES**
-    - [Mycotools pipelining principles](https://github.com/xonq/mycotools/wiki/USAGE#shell-pipelining-with-mycotools)
-	- [Phylogenetic analysis](https://github.com/xonq/mycotools/wiki/USAGE#phylogenetic-analysis)
-
-
-<br />
-
 ![Analysis_examples](https://github.com/xonq/mycotools/blob/master/misc/examples.png?raw=true)
 
 ---
@@ -581,7 +532,8 @@ inference module.
 `fa2tree` will input a fasta file or directory of fasta files, trim, and
 generate trees. 
 
-Information on a complete [phylogenetic pipeline](https://github.com/xonq/mycotools/wiki/USAGE#mycotools-pipelines) is elaborated below.
+Information on a complete [phylogenetic
+pipeline](https://github.com/xonq/mycotools/wiki/USAGE#mycotools-pipelining) is elaborated below.
 
 <br />
 

@@ -679,7 +679,7 @@ crap -q <QUERYGENES> -d basi.mtdb -s blastp --bitscore 40 --cpu 12
 
 <br /><br /><br />
 
-# Mycotools Pipelines
+# MYCOTOOLS PIPELINING
 ## Shell Pipelining with Mycotools
 Mycotools is designed to enable pipelining in Linux shells as well as python.
 
@@ -727,9 +727,7 @@ elaborate integration of multiple independent softwares, but Mycotools takes car
 
 <br />
 
-### Example 1:
-
-Acquire a set of homologs for a gene family of interest by BLASTing a representative
+For example, acquire a set of homologs for a gene family of interest by BLASTing a representative
 query protein sequence. 
 
 1. extract a database of published sequences, or use other arguments to extract

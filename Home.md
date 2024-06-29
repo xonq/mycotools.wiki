@@ -1,4 +1,4 @@
-# PURPOSE
+# MYCOTOOLS 
 Bring broadscale comparative genomics to the masses. 
 
 Mycotools facilitates conducting large-scale comparative genomics through a

@@ -55,7 +55,7 @@ Tab-delimited file, with one row per genome and ordered columns:
 - `assembly_acc`: NCBI GenBank/RefSeq assembly accession or MycoCosm portal
 - `published`: Publication metadata or binary publication response; 0/None/''
   are use-restricted - all others are presumed to be open access by Mycotools scripts ([see
-  below](https://gitlab.com/xonq/mycotools/-/blob/primary/mycotools/MTDB.md#data-assimilation))
+  below](https://github.com/xonq/mycotools/wiki/MycotoolsDB#data-assimilation))
 - `acquisition_date`: Date of input into primary database; `YYYYmmdd`
 - `fna`: assembly `.fna`, required when not `$MYCOFNA/fna/<ome>.fna`; PATH
 - `faa`: proteome `.faa`, required when not `$MYCOFAA/faa/<ome>.faa`; PATH

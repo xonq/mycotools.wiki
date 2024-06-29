@@ -8,7 +8,8 @@ dependent on the MycotoolsDB, so there is no guarantee that these scripts will
 work with external files. 
 
 Why the dependency on MycotoolsDB? Because bioinformatics file formats need systematic, 
-uniform curation. [See here for more](https://github.com/xonq/mycotools/wiki/MTDB)
+uniform curation. [See here for
+more](https://github.com/xonq/mycotools/wiki/MycotoolsDB)
 
 <br /><br />
 
@@ -24,9 +25,9 @@ uniform curation. [See here for more](https://github.com/xonq/mycotools/wiki/MTD
 Following installation, determine if you are a user seeking to use an existing
 MycotoolsDB or if you seek to administer a new MycotoolsDB. If you are a user,
 you can link with a preexisting central MycotoolsDB
-[interfacing](https://github.com/xonq/mycotools/wiki/USAGE#interfacing)
+[interfacing](https://github.com/xonq/mycotools/wiki/Usage#interfacing)
 with it. If you are an administrator, proceed to
-[initialization](https://github.com/xonq/mycotools/wiki/USAGE#initilization).
+[initialization](https://github.com/xonq/mycotools/wiki/Usage#initilization).
 
 
 <br /><br />
@@ -35,14 +36,14 @@ with it. If you are an administrator, proceed to
 # MYCOTOOLSDB
 The following scripts interface with and manipulate MycotoolsDB (MTDB) `.mtdb`
 files. To learn more about MycotoolsDB and the `.mtdb` format standard, refer to
-[this guide](https://github.com/xonq/mycotools/wiki/MTDB).
+[this guide](https://github.com/xonq/mycotools/wiki/MycotoolsDB).
 
 <br /><br />
 
 ## Initialization
 `mtdb update` is for initializing and building the primary MTDB; to interface with
 an established MTDB, see
-[interfacing](https://github.com/xonq/mycotools/wiki/USAGE#interfacing)
+[interfacing](https://github.com/xonq/mycotools/wiki/Usage#interfacing)
 
 ### De novo initialization
 #### FUNGI
@@ -61,10 +62,10 @@ this is in alpha-testing and needs to improve vectorization to scale more effici
 mtdb update -i <INIT_DIRECTORY> -p
 ```
 
-#### HPC USAGE
+#### HPC Usage
 If you are using a job submission protocol, such as SLURM, you can encrypt you
 NCBI and JGI login information and pass the encryption password when submitting
-a job as [noted below](https://github.com/xonq/mycotools/wiki/USAGE#managing).
+a job as [noted below](https://github.com/xonq/mycotools/wiki/Usage#managing).
 
 
 #### SPECIFIC LINEAGES
@@ -92,7 +93,7 @@ To initialize a MycotoolsDB from a reference, appending necessary arguments:
 mtdb update -i <INIT_DIR> -r <REF.mtdb>
 ```
 
-If successful, a new MycotoolsDB will be initialized in `<INIT_DIR>`; to link back to any previously established MycotoolsDBs see how to [interface](https://github.com/xonq/mycotools/wiki/USAGE#interfacing). 
+If successful, a new MycotoolsDB will be initialized in `<INIT_DIR>`; to link back to any previously established MycotoolsDBs see how to [interface](https://github.com/xonq/mycotools/wiki/Usage#interfacing). 
 
 <br />
 
@@ -183,7 +184,7 @@ grep 'Psilocybe' $(mtdb)
 NOTE: `grep` may yield non-specific taxonomy results, e.g. `grep Athelia
 $(mtdb)` will not only yield the genus *Athelia*, but also all members of the
 family Atheliaceae. See
-[mtdb extract](https://github.com/xonq/mycotools/wiki/USAGE#creating-modular-databases)
+[mtdb extract](https://github.com/xonq/mycotools/wiki/Usage#creating-modular-databases)
 to extract based on taxonomy.
 
 <br /><br />
@@ -269,7 +270,7 @@ Substitutes MycotoolsDB organism code names (e.g. `fusgra1`) for taxonomic infor
 e.g. to substitute ome for genus species and strain: `ome2name <INPUT> oa`
 ```bash
 ome2name -h
-USAGE: ome2name <INPUTFILE> | ome2name <INPUTFILE> [MYCOTOOLSDB] asvg*&
+Usage: ome2name <INPUTFILE> | ome2name <INPUTFILE> [MYCOTOOLSDB] asvg*&
 DEFAULTS: primary db, see script for default forbidden characters
 Input file to regex sub omes with their name.
 optional MycotoolsDB, string of forbidden characters
@@ -285,7 +286,7 @@ assemblyStats <ASSEMBLY.fa>
 annotationStats <ANNOTATION.gff3>
 ```
 
-To obtain a table of annotation statistics, [create a mycotoolsDB](https://github.com/xonq/mycotools/wiki/USAGE#creating-modular-databases) file with the organisms of interest and run:
+To obtain a table of annotation statistics, [create a mycotoolsDB](https://github.com/xonq/mycotools/wiki/Usage#creating-modular-databases) file with the organisms of interest and run:
 ```bash
 assemblyStats <MYCOTOOLSDB.mtdb>
 annotationStats <MYCOTOOLSDB.mtdb>
@@ -301,7 +302,7 @@ If you want to route the output to a file, simply redirect output by appending `
 These scripts input a MycotoolsDB or can be manually made as shown at the
 bottom of this section. Upon completion, they will output `predb.tsv` files
 that can be used to as a standard local genome metadata spreadsheet for 
-[adding local genomes to the primary MTDB](https://github.com/xonq/mycotools/wiki/USAGE#adding-local-genomes).
+[adding local genomes to the primary MTDB](https://github.com/xonq/mycotools/wiki/Usage#adding-local-genomes).
 
 Say you want to grab transcript information from a genus, *Aspergillus*. First, extract entries in the database that are within *Aspergillus*:
 ```bash
@@ -315,7 +316,7 @@ ncbiDwnld -i aspergillus.mtdb_ncbi -t
 ```
 
 To unzip all the files, run `gunzip <FILETYPE>/*.gz`. 
-To submit as a job (not recommended), you must create an encrypted MycotoolsDB passkey using [`mtdb manage`](https://github.com/xonq/mycotools/wiki/USAGE#managing) and pass the password to stdin to these scripts.
+To submit as a job (not recommended), you must create an encrypted MycotoolsDB passkey using [`mtdb manage`](https://github.com/xonq/mycotools/wiki/Usage#managing) and pass the password to stdin to these scripts.
 
 <br />
 
@@ -533,7 +534,7 @@ inference module.
 generate trees. 
 
 Information on a complete [phylogenetic
-pipeline](https://github.com/xonq/mycotools/wiki/USAGE#mycotools-pipelining) is elaborated below.
+pipeline](https://github.com/xonq/mycotools/wiki/Usage#mycotools-pipelining) is elaborated below.
 
 <br />
 

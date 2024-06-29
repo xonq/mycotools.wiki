@@ -89,7 +89,6 @@ files. To learn more about MycotoolsDB and the `.mtdb` format standard, refer to
 <br /><br />
 
 ## Initialization
-### mtdb update
 `mtdb update` is for initializing and building the primary MTDB; to interface with
 an established MTDB, see
 [interfacing](https://github.com/xonq/mycotools/wiki/USAGE#interfacing)
@@ -180,7 +179,6 @@ mtdb update -t
 <br /><br />
 
 ## Interfacing
-### mtdb
 `mtdb` is the MycotoolsDB central utility. It initializes interfacing with an established primary
 database or just prints the path of the primary database. MycotoolsDBs are labelled `YYYYmmdd.mtdb`.
 ```bash
@@ -196,7 +194,6 @@ mtdb -i <DATABASE_BASE_DIRECTORY>
 <br /><br />
 
 ## Managing
-### mtdb manage
 To encrypt a local copy of your NCBI and JGI passwords for fast access, run:
 ```bash
 mtdb manage -p
@@ -241,7 +238,6 @@ to extract based on taxonomy.
 <br /><br />
 
 ## Creating modular databases
-### mtdb extract
 `mtdb extract` subsets lineages of interest from the primary MTDB. By default, this script will ignore use-restricted data - add `-n` to include use-restricted data if you are aware of and will respect the limitations of use-restricted data. Run `mtdb extract -h` to see all options.
 
 e.g. grab a database of a taxonomic order: 
@@ -263,7 +259,6 @@ mtdb extract -ll <TAX_FILE> > taxa.mtdb
 
 
 ## Acquiring database files
-### db2files
 Inputs a `.mtdb` file (by default uses the primary database), then symlinks the selected file types, hard copies the files, or prints their PATHs. A symlink is simply creating a placeholder file that links to the database file... this way it does not take up additional storage space like a hard copy does. However, editing symlinks will edit the original file, so *only hard copy `--hard` if you need to edit the files*.
 
 Let's say you want protein data from organisms in one family. First, you should extract a database of organisms you want:
@@ -284,7 +279,6 @@ db2files -d atheliaceae.mtdb -p --print
 <br /><br />
 
 ## Adding local genomes
-### mtdb predb2mtdb
 To add in-house genomes *and* annotations (required) `mtdb predb2mtdb` will input your genome and
 metadata, curate, and prepare a database file to add to the database. The
 administrator will then take your database and add it to the primary MTDB.
@@ -318,8 +312,7 @@ mtdb update -a <PREDB2DB.mtdb>
 <br /><br />
 
 
-## Other MycotoolsDB scripts
-### ome2name
+## Converting genome code names to strain names
 Substitutes MycotoolsDB organism code names (e.g. `fusgra1`) for taxonomic information (e.g. Fusarium_graminearum_var._XYZ).
 
 e.g. to substitute ome for genus species and strain: `ome2name <INPUT> oa`
@@ -336,7 +329,6 @@ optional MycotoolsDB, string of forbidden characters
 
 # SEQUENCE DATA TOOLS
 ## Sequence data statistics
-### assemblyStats / annotationStats
 ```bash
 assemblyStats <ASSEMBLY.fa>
 annotationStats <ANNOTATION.gff3>
@@ -354,8 +346,7 @@ If you want to route the output to a file, simply redirect output by appending `
 <br /><br />
 
 
-## Downloading files
-### jgiDwnld / ncbiDwnld
+## Downloading JGI/NCBI files
 These scripts input a MycotoolsDB or can be manually made as shown at the
 bottom of this section. Upon completion, they will output `predb.tsv` files
 that can be used to as a standard local genome metadata spreadsheet for 
@@ -408,8 +399,7 @@ You can create a file with SRA ID's or BioProject, etc. Basically any query that
 <br /><br />
 
 
-## Grab accessions
-### acc2fa / acc2gff / acc2gbk
+## Acquiring accessions in fasta, gff, and gbk format
 All Mycotools accessions - assembly or protein - are `<ome>_<acc>` where "ome"
 is the MTDB genome codename and "acc" is the accession.
 Let's say you want to query *Panaeolus cyanescens'* (ome: pancya1) PsiD and the NCBI accession is "PPQ80975.1"
@@ -448,8 +438,7 @@ acc2gbk -f -a athter2.2 > athter2.2.full.gbk
 
 <br />
 
-### Grab loci
-### acc2locus
+### Acquiring loci
 Grab loci the same as above within a set number of genes or nucleotides (`-n`) plus or minus:
 
 list proximal +/- 5Kb from accession to standard out; NOTE `-n` for nucleotide:
@@ -503,8 +492,7 @@ acc2locus -a <OME>_<ACC> -p 5 --ome
 
 <br /><br />
 
-## Fasta coordinates
-### coords2fa
+## Extracting coordinates from fasta
 
 ```bash
 coords2fa -h
@@ -523,8 +511,7 @@ coords2fa coords.tsv
 
 <br /><br />
 
-## Gene coordinates to sequences
-### gff2seq
+## Extracting sequences from GFF coordinates 
 `gff2seq` will extract the nucleotide or amino acid sequences associated with a gene coordinates `gff` file. Accepts optional flanking nucleotide plus/minus to extract from flanks of coordinates. `gff2seq` will extract flanks independently for each sequence ID (column 1) within the `gff`. Coding or noncoding regions can be specified. If `--intergenic` is called then only the first and last gene for each fasta
 sequence are considered.
 
@@ -537,8 +524,7 @@ gff2seq -g <.GFF3> -a <.FNA> -nc -pm 1000 -n
 
 <br /><br />
 
-## Adding corrected gene models
-### add2gff
+## Adding corrected/new gene models to database
 This script will add new and corrected gene models to a full genome gff.
 Overlapping coordinates can be removed and an update file for the primary MTDB  is optionally generated.
 
@@ -556,7 +542,6 @@ mtdb update -a <ADD2GFF.mtdb>
 <br /><br />
 
 ## Visualizing Loci
-### gff2svg
 This script will input a .gff3, or new line-delimited list of .gff3 paths, 
 and for each contig output an SVG of the locus annotated by function retrieved 
 from the 'product=' field. 
@@ -576,7 +561,6 @@ gff2svg -i <LISTOFGFF3.nsv> -o <OUTPUT_DIR> -w 20
 
 # EVOLUTIONARY ANALYSIS TOOLS
 ## Homolog search MycotoolsDB
-### db2search
 `db2search` will execute `hmmer`, `blast`, `diamond`, or `mmseqs`, query an input fasta, and output a results fasta for each accession in the query.
 
 <br /><br />
@@ -593,8 +577,7 @@ inference module.
 
 <br /><br />
 
-## Tree Building
-### fa2tree
+## Phylogenetic tree building
 `fa2tree` will input a fasta file or directory of fasta files, trim, and
 generate trees. 
 
@@ -623,8 +606,7 @@ View your trees using [FigTree](https://github.com/rambaut/figtree/releases).
 <br /><br />
 
 
-## Sequence clustering
-### fa2clus
+## Sequence similarity clustering
 Some gene families (e.g. P450s) have many highly identical homologs, which
 is problematic for conducting phylogenetic analysis and manipulating these large datasets. 
 `fa2clus` invokes sequence clustering algorithms to systematically truncate your dataset
@@ -656,8 +638,7 @@ fa2clus -f <FASTA> -m 0.2 -x 0.3 --iterative <FOCAL_GENE> --minseq 50 --maxseq 2
 <br /><br />
 
 
-## Gene Cluster Reconstrunction and Phylogenetic Analysis (CRAP)
-### crap
+## Gene cluster phylogenetic and synteny analysis 
 
 <img align="left"
 src="https://github.com/xonq/mycotools/blob/master/misc/crap_example.png?raw=true"

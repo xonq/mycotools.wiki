@@ -61,7 +61,7 @@ uniform curation. [See here for more](https://github.com/xonq/mycotools/wiki/MTD
 
 <br />
 
-![Analysis_examples](https://github.com/xonq/mycotools/wiki/misc/examples.png?raw=true)
+![Analysis_examples](https://github.com/xonq/mycotools/blob/master/misc/examples.png?raw=true)
 
 ---
 

@@ -9,7 +9,7 @@ genome data.
 Mycotools automatically generates/updates a local database of
 publicly available annotated genomes, and/or includes locally generated
 genome data. Genome data is curated into a systematic `gff3` standard, and stored in a central database with taxonomic and
-source metadata and are referenced in a parsable, primary tab-delimited Mycotools database
+source metadata. The central database comprises a parsable, primary tab-delimited Mycotools database
 (MTDB) metadata file. This enables swift data acquisition, and a singular, scalable file input for
 analysis.
 

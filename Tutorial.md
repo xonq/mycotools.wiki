@@ -54,8 +54,8 @@ somewhere you want to start your directories (Desktop or Home) and initialize
 the hierarchy:
 
 ```bash
-mkdir <PROJECT_DIR>/mycotools_202405
-cd <PROJECT_DIR>/mycotools_202405
+mkdir <PROJECT_DIR>/mycotools_<YYYYmm>
+cd <PROJECT_DIR>/mycotools_<YYYYmm>
 ```
 
 <br />
@@ -79,7 +79,7 @@ publicly available assembly accessions. We will implement a reference.
 conda activate mycotools
 
 # initialize the mycotoolsdb according to a reference file
-mtdb update -i <PROJECT_DIR>/mycotools_202405/ -r reference.mtdb
+mtdb update -i <PROJECT_DIR>/mycotools_<YYYYmm>/ -r reference.mtdb
 ```
 
 <br />
@@ -95,8 +95,8 @@ genome to the database.
 
 ```bash
 # make a directory to run these commands
-mkdir jgi_dwnld_202405
-cd jgi_dwnld_202405
+mkdir jgi_dwnld_<YYYYmm>
+cd jgi_dwnld_<YYYYmm>
 
 # download the assembly and gff of a MycoCosm accession
 jgiDwnld -i Ustbr1 -a -g
@@ -159,7 +159,7 @@ basic annotation statistics regarding what is in the database.
 
 ```bash
 # return to the main project directory if you have not
-cd <PROJECT_DIR>/mycotools_202405
+cd <PROJECT_DIR>/mycotools_<YYYYmm>
 
 # obtain annotation statistics from the primary MTDB
 annotationStats $(mtdb) > annotation_stats.tsv
@@ -213,15 +213,15 @@ have time, so let's work with a subset by copying them to a new folder:
 
 ```bash
 # make a folder for single copy genes
-mkdir sco_202405
+mkdir sco_<YYYYmm>
 
 # copy the top three SCOs
 for i in $(ls db2hgs_<YYYYmmdd>/single_copy_genes/ | head -3)
-  do cp db2hgs_<YYYYmmdd>/single_copy_genes/$i sco_202405/
+  do cp db2hgs_<YYYYmmdd>/single_copy_genes/$i sco_<YYYYmm>/
 done
 
 # run the tree building pipeline
-fa2tree -i sco_202405/ --partition
+fa2tree -i sco_<YYYYmm>/ --partition
 ```
 
 When complete, we will open the `concatenated.nex.contree` file in the

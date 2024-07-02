@@ -5,8 +5,14 @@ The following commands were executed with respect to the reference MycotoolsDB
 contained within the `test/` directory of the [Mycotools
 repo](https://github.com/xonq/mycotools).
 Full descriptions of the scripts can be reviewed using their help menu
-(`-h`/`--help`) and/or reviewing the [USAGE
+(`-h`/`--help`) and/or reviewing the [usage
 guide](https://github.com/xonq/mycotools/wiki/Usage).
+
+<br /><br />
+
+# VIDEO
+
+![Tutorial](https://img.youtube.com/vi/5FVbRDy-nBU/0.jpg)
 
 <br /><br />
 

@@ -194,6 +194,6 @@ privileges to update and merge manually curated `predb` files into the primary d
 Users should refrain from making edits to database files as unexpected errors
 may result with downstream scripts.
 
-<img align="right" src="https://github.com/xonq/mycotools/blob/misc/ablogo.png">
+<img align="right" src="https://github.com/xonq/mycotools/blob/master/misc/ablogo.png">
 
 <br /><br /><br /><br /><br /><br /><br /><br /><br />

@@ -30,8 +30,9 @@ make routine comparative genomic analyses accessible
 ## `.mtdb` file format standard
 Because MTDBs are essentially tab-delimitted spreadsheets, the database can be
 scaled by extracting rows of interest using
-`bash`/[mtdb extract](https://gitlab.com/xonq/mycotools/-/blob/primary/mycotools/USAGE.md#creating-modular-databases)
-and feeding the scaled MTDB into [Mycotools scripts](https://gitlab.com/xonq/mycotools/-/blob/primary/mycotools/USAGE.md). Master MTDB files are
+`bash`/[mtdb extract](https://github.com/xonq/mycotools/wiki/Usage#creating-modular-databases)
+and feeding the scaled MTDB into [Mycotools
+scripts](https://github.com/xonq/mycotools/wiki/Usage). Master MTDB files are
 labelled `YYYYmmdd.mtdb` based on the date the update began; the most recent
 `mtdb` in the primary MTDB folder will be used as the primary database.
 
@@ -193,6 +194,6 @@ privileges to update and merge manually curated `predb` files into the primary d
 Users should refrain from making edits to database files as unexpected errors
 may result with downstream scripts.
 
-<img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/primary/misc/ablogo.png">
+<img align="right" src="https://github.com/xonq/mycotools/blob/misc/ablogo.png">
 
 <br /><br /><br /><br /><br /><br /><br /><br /><br />

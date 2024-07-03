@@ -40,6 +40,6 @@ changes, and function-based flow.
 Konkel, Z., Slot, J. C. Mycotools: An Automated and Scalable Platform for
 Comparative Genomics. bioRxiv 2023.09.08.556886; doi: https://doi.org/10.1101/2023.09.08.556886
 
-<img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/ablogo.png">
+<img align="right" src="https://github.com/xonq/mycotools/blob/master/misc/ablogo.png">
 
 <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />

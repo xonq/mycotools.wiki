@@ -738,7 +738,7 @@ or systematically truncate the dataset with 3 and reconstruct.
 
 ## TODO
 - [ ] add ncbiAcc2fa
-- [ ] separate better/organize into wiki
+- [x] separate better/organize into wiki
 - [x] document clinker pipeline
 - [x] add images of pipeline output
 - [ ] fa2hmmer2fa annotation

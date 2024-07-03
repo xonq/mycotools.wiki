@@ -30,6 +30,6 @@ conda update mycotools
 
 <br /><br /><br />
 
-<img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/ablogo.png">
+<img align="right" src="https://github.com/xonq/mycotools/blob/master/misc/ablogo.png">
 
 <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />

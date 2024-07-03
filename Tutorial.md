@@ -12,7 +12,7 @@ guide](https://github.com/xonq/mycotools/wiki/Usage).
 
 # VIDEO
 
-[![Tutorial](https://img.youtube.com/vi/5FVbRDy-nBU/1.jpg)](https://www.youtube.com/watch?v=5FVbRDy-nBU)
+[![Tutorial](https://github.com/xonq/mycotools/blob/master/misc/tutorial.png)](https://www.youtube.com/watch?v=5FVbRDy-nBU)
 
 <br /><br />
 

@@ -517,7 +517,7 @@ gff2svg -i <LISTOFGFF3.nsv> -o <OUTPUT_DIR> -w 20
 
 <br /><br />
 
-## Homology group, single-copy ortholog, and near single-copy homology group circumscription
+## Homology group, single-copy ortholog, and pangenome circumscription
 `db2hgs` can circumscribe homology groups using `mmseqs cluster` to cluster
 protein sequences via amino acid similarity. This algorithm will output a crude
 pangenome circumscription, homology groups that contain gene families in
@@ -558,6 +558,23 @@ View your trees using [FigTree](https://github.com/rambaut/figtree/releases).
 
 <br /><br />
 
+## Microsynteny tree building
+A microsynteny tree recapitulates the divergence in gene order between species.
+Mycotools implements a maximum-likelihood microsynteny tree reconstruction
+algorithm from a binary trait alignment of the presence-absence of combinations
+of gene families in focal neighborhoods. `db2microsyntree` attempts to
+determine these focal neighborhoods around gene families that exist in
+single-copy across the dataset, though it is ideal to manually input a set of
+focal genes via `-f`. The neighborhoods used in the presence-absence alignment
+are derived from pairs of gene families that include a focal gene family within
+an 11 gene sliding window, which can be adjusted with `-w`. The tree is then
+built from this binary alignment via IQ-TREE2 using a general time-rate reversible model with ascertainment bias
+correction.
+
+`db2microsyntree -d <MTDB> -f <FILE_OF_SCOs> -t
+<PHYLOGENOMIC_NEWICK_CONSTRAINT>`
+
+<br /><br />
 
 ## Sequence similarity clustering
 Some gene families (e.g. P450s) have many highly identical homologs, which

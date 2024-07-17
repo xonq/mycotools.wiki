@@ -753,7 +753,9 @@ fa2tree -p -i db2hgs_<YYYmmdd>/single_copy_genes/ -c <CPUS>
 <br />
 
 ### Phylogenomic tree from near single-copy genes
-Identify near single-copy gene families by specifying criteria for the maximum
+Sometimes single-copy gene families do not exist because of copy number
+variation, or absence in some genomes. This is particularly relevant for
+datasets that include a broad taxonomic sample. Identify near single-copy gene families by specifying criteria for the maximum
 median genes per homology group, standard deviation, and minimum percent of genomes the 
 homology group must be present in. A full list of parameters for this option is
 available from the `db2hgs -h` help menu.

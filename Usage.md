@@ -750,6 +750,8 @@ orthologs:
 fa2tree -p -i db2hgs_<YYYmmdd>/single_copy_genes/ -c <CPUS>
 ```
 
+<br />
+
 ### Phylogenomic tree from near single-copy genes
 Identify near single-copy gene families by specifying criteria for the maximum
 median genes per homology group, standard deviation, and minimum percent of genomes the 

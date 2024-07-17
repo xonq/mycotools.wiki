@@ -732,6 +732,46 @@ fa2tree -i <FASTA>.fa
 5. If the phylogeny can be improved, extract a highly supported node from 4 and reconstruct,
 or systematically truncate the dataset with 3 and reconstruct.
 
+<br />
+
+## Phylogenomic analysis
+### Phylogenomic tree from single-copy genes
+Identify single-copy, or near single-copy, gene families from a MycotoolsDB
+(omit `-d` if using the full database):
+
+```
+db2hgs -d <MTDB_file>
+```
+
+Build a multi-gene partition phylogenomic tree from the inferred single-copy
+orthologs:
+
+```
+fa2tree -p -i db2hgs_<YYYmmdd>/single_copy_genes/ -c <CPUS>
+```
+
+### Phylogenomic tree from near single-copy genes
+Identify near single-copy gene families by specifying criteria for the maximum
+median genes per homology group, standard deviation, and minimum percent of genomes the 
+homology group must be present in. A full list of parameters for this option is
+available from the `db2hgs -h` help menu.
+
+```
+db2hgs -d <MTDB_file> <NEAR_SINGLE-COPY_PARAMETERS> --hmm
+```
+
+Use the HMMs of the near single-copy genes to identify the best hits for these
+genes in your inputted genomes
+
+```
+db2search -a hmmsearch -q db2hgs_<YYYYmmdd>/hmm/*hmm -d <MTDB_file> -m 1
+```
+
+Build a phylogenomic tree from the best hits output
+```
+fa2tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
+```
+
 <img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/ablogo.png">
 
 <br /><br /><br /><br /><br /><br /><br /><br /><br />

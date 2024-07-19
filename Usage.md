@@ -776,6 +776,20 @@ Build a phylogenomic tree from the best hits output
 fa2tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
 ```
 
+<br />
+
+### Phylogenomic tree from predetermined near single-copy genes
+Download the HMM that includes 14 near single-copy protein models found in
+Fungi and search for the best hit of these proteins in your dataset.
+
+```
+wget https://raw.githubusercontent.com/xonq/mycotools/master/test/scos.hmm
+db2search -d <MTDB_file> -a hmmsearch -q scos.hmm -m 1
+fa2tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
+```
+
+```
+
 <img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/ablogo.png">
 
 <br /><br /><br /><br /><br /><br /><br /><br /><br />

@@ -788,8 +788,6 @@ db2search -d <MTDB_file> -a hmmsearch -q scos.hmm -m 1
 fa2tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
 ```
 
-```
-
 <img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/ablogo.png">
 
 <br /><br /><br /><br /><br /><br /><br /><br /><br />

@@ -22,20 +22,7 @@ conducting and automating/pipelining comparative genomic analysis.
 
 <br />
 
-## Coding contributions
-Each standalone script is written with a `cli` function, designed to
-handle running the script from the command line, as well as `main` function(s),
-which are importable python modules. This enables Mycotools
-to be a pipelining-friendly software suite, both from a command line and
-python scripting standpoint.
-
-Code edits should focus on stabilizing existing features and simplifying/decerasing the code base.
-I try to implement code aligned with principles of the [functional
-programming paradigm](https://docs.python.org/3/howto/functional.html) and
-modifications should act in accord with this paradigm, i.e. sparing
-implementation of new classes, limited necessary abstraction, no hidden state
-changes, and function-based flow.
-
+## Citing
 
 Konkel, Z., Slot, J. C. Mycotools: An Automated and Scalable Platform for
 Comparative Genomics. bioRxiv 2023.09.08.556886; doi: https://doi.org/10.1101/2023.09.08.556886

@@ -32,7 +32,4 @@ these entries.
 Some genomes are contaminated or incorrectly identified, so some taxonomy
 assignments may be incorrect if the genus is mislabeled or the NCBI taxonomy is
 outdated. To correct misidentified genomes, change the genus column associated
-with it to the appropriate genome, then run `mtdb u -t` to update the taxonomy. 
-
-There are plans to initialize a manually-curated taxonomy file to handle
-discrepant entries in the future.
+with it to the appropriate genus, then run `mtdb u -t` to update the taxonomy. 

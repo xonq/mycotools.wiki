@@ -55,11 +55,13 @@ and can be resumed with `-r YYYYmmdd`:
 mtdb update -i <INIT DIRECTORY>
 ```
 
-#### PROKARYOTES
-To initialize a curated database of all NCBI prokaryotic genomes (please note
-this is in alpha-testing and needs to improve vectorization to scale more efficiently; additionally, there are 100,000s prokaryote genomes to download and this will take several days-weeks):
+#### BACTERIA, PLANTS, ANIMALS, ARCHAEA
+To initialize a curated database of NCBI genomes of other
+kingdoms/superkingdoms; please note, there are 100,000s bacterial genomes to
+download, plant and animal genomes of orders of magnitude larger, and this 
+may take several days-weeks):
 ```bash
-mtdb update -i <INIT_DIRECTORY> -p
+mtdb update -i <INIT_DIRECTORY> --kingdom <KINGDOM>
 ```
 
 #### HPC Usage
@@ -70,8 +72,8 @@ a job as [noted below](https://github.com/xonq/mycotools/wiki/Usage#managing).
 
 #### SPECIFIC LINEAGES
 To initialize a curated database of specific lineages of Fungi append
-`--lineage` and `--rank` to your intialization command. Add `-p` for
-prokaryotes:
+`--lineage` and `--rank` to your intialization command. Make sure to include
+the appropriate `--kingdom` argument if not Fungi.
 
 ```bash
 mtdb update -i <INIT_DIRECTORY> --lineage "Pezizomycotina,Agaricomycotina" \
@@ -138,7 +140,7 @@ mtdb
 /home/xonq/mtdb/mtdb/20210125.mtdb
 ```
 
-To add interfacing with a fungal/prokaryote primary MTDB:
+To add interfacing with a primary MTDB:
 ```bash
 mtdb -i <DATABASE_BASE_DIRECTORY>
 ```
@@ -320,11 +322,10 @@ To submit as a job (not recommended), you must create an encrypted MycotoolsDB p
 
 <br />
 
-These scripts can input assembly accessions (NCBI) or genome codes (JGI). The column must have the appropriate header ('assembly_acc' or 'assembly_acc'):
+These scripts can input assembly accessions (NCBI) or genome codes (JGI)
 
 `jgiGenomeCodes.txt`
 ```
-assembly_acc
 Abobi1
 Absrep1
 Acain1
@@ -332,7 +333,6 @@ Acain1
 
 `ncbiBioSamples.txt`
 ```
-assembly_acc
 SAMN15352002
 SAMN06205226
 SAMN02744098

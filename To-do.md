@@ -159,4 +159,4 @@
   download
 - [ ] still use a redundancy check when --ncbi_only is specified, or prevent
   changing between NCBI only and non-ncbi database
-- [ ] acquire strain metadata and submitter organization from ncbi datasets
+- [x] acquire strain metadata and submitter organization from ncbi datasets

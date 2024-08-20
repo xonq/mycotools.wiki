@@ -1,7 +1,11 @@
 # MYCOTOOLS 
 Mycotools facilitates automating large-scale comparative genomics through a
 standardized back-end database and software platform for acquiring, interfacing, and analyzing
-genome data. 
+genome data.
+
+Mycotools is taxonomy-agnostic, seeking to unify file formatting standards
+between kingdoms, and integrated with automated acquisition of
+animal, plant, fungal, and prokaryote genomes.
 
 <br />
 

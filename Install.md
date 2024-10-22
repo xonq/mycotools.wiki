@@ -1,4 +1,5 @@
 # INSTALL
+## Via Conda
 
 The installation guide will use miniconda3 as the environment manager. Please
 reference their [install and initialization
@@ -18,6 +19,23 @@ conda create -n mycotools mycotools
 conda activate mycotools
 mtdb -d
 ```
+
+## Via container
+
+This installation will use Singularity as the container manager. Docker will
+also work, though I recommend Singularity because of its simplified
+integration with file systems and compatibility with HPCs. To pull and
+initialize the container via Singularity, first fetch the latest pull tag for
+Mycotools [here](https://quay.io/biocontainers/mycotools), then run the
+following:
+
+
+```bash
+singularity pull mycotools.sif docker://quay.io/biocontainers/mycotools:<TAG>
+./mycotools.sif
+```
+
+<br />
 
 # UPDATE
 Mycotools is currently in an advanced beta state with frequent updates. It is

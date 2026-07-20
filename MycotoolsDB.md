@@ -173,7 +173,7 @@ published data is use available.
 
 ## Local genomes
 Locally annotated genomes can be added to the database by filling out and
-submitting a `.predb` file using `mtdb predb2db`. `mtdb predb2db` will curate the
+submitting a `.predb` file using `mtdb predb`. `mtdb predb` will curate the
 inputted data and output into the current directory. Once complete,
 `mtdb update --add <PREDB_RESULT>` will add the `.mtdb` generated to the
 primary database.

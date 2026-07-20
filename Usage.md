@@ -1,330 +1,414 @@
 ![Mycotools](https://gitlab.com/xonq/mycotools/-/raw/master/misc/pictogo.png)
 
-# OVERVIEW
-Mycotools is a comparative genomics software suite centered around a curated
-database (MycotoolsDB/MTDB) of genomic data. This guide references Mycotools scripts that enable
-high throughput pipelining and routine genomic analysis. Mycotools is *HEAVILY*
-dependent on the MycotoolsDB, so there is no guarantee that these scripts will
-work with external files. 
+# Overview
 
-Why the dependency on MycotoolsDB? Because bioinformatics file formats need systematic, 
-uniform curation. [See here for
-more](https://github.com/xonq/mycotools/wiki/MycotoolsDB)
+Mycotools is a comparative genomics software suite built around a curated
+database — the MycotoolsDB (MTDB) — of standardized genomic data. This guide
+covers the Mycotools commands that enable high-throughput pipelining and routine
+genomic analysis.
 
-<br /><br />
+Mycotools is *heavily* dependent on the MycotoolsDB: its standardized file
+formats are what make automated, reproducible analysis possible, so there is no
+guarantee that these commands will work with arbitrary external files. For the
+rationale behind this design, see the
+[MycotoolsDB guide](https://github.com/xonq/mycotools/wiki/MycotoolsDB).
 
-![Analysis_examples](https://github.com/xonq/mycotools/blob/master/misc/examples.png?raw=true)
+![Analysis examples](https://github.com/xonq/mycotools/blob/master/misc/examples.png?raw=true)
+
+**Contents**
+
+- [Getting started](#getting-started)
+- [MycotoolsDB](#mycotoolsdb)
+- [Sequence data tools](#sequence-data-tools)
+- [Evolutionary analysis tools](#evolutionary-analysis-tools)
+- [Mycotools pipelining](#mycotools-pipelining)
+
+## Command structure
+
+Mycotools exposes two top-level commands:
+
+| Command | Purpose |
+| --- | --- |
+| `mtdb` | Build, manage, and query the MycotoolsDB |
+| `mycotools` | Downstream comparative-genomics analysis |
+
+Each takes a subcommand — and, where relevant, a nested method or format — such
+as `mycotools phylo tree` or `mtdb accession gbk`. Append `-h` at any level to
+list its options:
+
+```bash
+mycotools -h
+mycotools phylo -h
+mycotools phylo tree -h
+```
+
+> **Migrating from an earlier release?** The former standalone commands
+> (`db2search`, `fa2tree`, `acc2gbk`, …) remain available for one transition
+> release. They now print a deprecation notice and forward to the nested
+> invocation shown throughout this guide — please update your scripts
+> accordingly.
 
 ---
 
+# Getting started
 
-<br /><br /><br />
+After installation, decide which role applies to you:
 
+- **Users** who want to work with an existing MycotoolsDB should
+  [interface](https://github.com/xonq/mycotools/wiki/Usage#interfacing) with a
+  preexisting central database.
+- **Administrators** building a new MycotoolsDB should proceed to
+  [initialization](https://github.com/xonq/mycotools/wiki/Usage#initialization).
 
-# GETTING STARTED
-Following installation, determine if you are a user seeking to use an existing
-MycotoolsDB or if you seek to administer a new MycotoolsDB. If you are a user,
-you can link with a preexisting central MycotoolsDB
-[interfacing](https://github.com/xonq/mycotools/wiki/Usage#interfacing)
-with it. If you are an administrator, proceed to
-[initialization](https://github.com/xonq/mycotools/wiki/Usage#initilization).
+---
 
+# MycotoolsDB
 
-<br /><br />
-
-
-# MYCOTOOLSDB
-The following scripts interface with and manipulate MycotoolsDB (MTDB) `.mtdb`
-files. To learn more about MycotoolsDB and the `.mtdb` format standard, refer to
-[this guide](https://github.com/xonq/mycotools/wiki/MycotoolsDB).
-
-<br /><br />
+The following commands interface with and manipulate MycotoolsDB (MTDB) `.mtdb`
+files. To learn more about the MycotoolsDB and the `.mtdb` format standard, refer
+to [this guide](https://github.com/xonq/mycotools/wiki/MycotoolsDB).
 
 ## Initialization
-`mtdb update` is for initializing and building the primary MTDB; to interface with
+
+`mtdb update` initializes and builds the primary MTDB. To instead interface with
 an established MTDB, see
-[interfacing](https://github.com/xonq/mycotools/wiki/Usage#interfacing)
+[interfacing](https://github.com/xonq/mycotools/wiki/Usage#interfacing).
 
 ### De novo initialization
-#### FUNGI
-To initialize a curated database of all NCBI and MycoCosm (JGI) fungal genomes; note, 
-JGI downloading is limited to one file per minute, so initialization will take multiple days
-and can be resumed with `-r YYYYmmdd`:
+
+**Fungi.** To initialize a curated database of all NCBI and MycoCosm (JGI) fungal
+genomes:
 
 ```bash
-mtdb update -i <INIT DIRECTORY>
+mtdb update -i <INIT_DIR>
 ```
 
-#### BACTERIA, PLANTS, ANIMALS, ARCHAEA
-To initialize a curated database of NCBI genomes of other
-kingdoms/superkingdoms; please note, there are 100,000s bacterial genomes to
-download, plant and animal genomes of orders of magnitude larger, and this 
-may take several days-weeks):
-```bash
-mtdb update -i <INIT_DIRECTORY> --kingdom <KINGDOM>
-```
+> JGI downloading is throttled to one file per minute, so initialization takes
+> multiple days. It can be resumed with `-r YYYYmmdd`.
 
-#### HPC Usage
-If you are using a job submission protocol, such as SLURM, you can encrypt you
-NCBI and JGI login information and pass the encryption password when submitting
-a job as [noted below](https://github.com/xonq/mycotools/wiki/Usage#managing).
-
-
-#### SPECIFIC LINEAGES
-To initialize a curated database of specific lineages of Fungi append
-`--lineage` and `--rank` to your intialization command. Make sure to include
-the appropriate `--kingdom` argument if not Fungi.
+**Bacteria, plants, animals, archaea.** To initialize a curated database of NCBI
+genomes from other kingdoms/superkingdoms:
 
 ```bash
-mtdb update -i <INIT_DIRECTORY> --lineage "Pezizomycotina,Agaricomycotina" \
---rank "subphylum,subphylum"
+mtdb update -i <INIT_DIR> --kingdom <KINGDOM>
 ```
 
-<br />
+> There are hundreds of thousands of bacterial genomes — and plant and animal
+> genomes are orders of magnitude larger — so this may take several days to
+> weeks.
+
+**Specific lineages.** To restrict initialization to specific lineages of Fungi,
+append `--lineage` and `--rank`. Include the appropriate `--kingdom` argument if
+the target is not Fungi:
+
+```bash
+mtdb update -i <INIT_DIR> \
+    --lineage "Pezizomycotina,Agaricomycotina" \
+    --rank "subphylum,subphylum"
+```
+
+**HPC usage.** If you use a job submission protocol such as SLURM, you can
+encrypt your NCBI and JGI login information and pass the encryption password when
+submitting a job, as described under
+[managing](https://github.com/xonq/mycotools/wiki/Usage#managing).
 
 ### Reference initialization
-A MycotoolsDB can be initialized referencing an external `.mtdb` file, e.g. to reproduce an analysis using another dataset. Please note this will only assimilate NCBI and JGI genomes from the reference `.mtdb`.
 
-If you are currently linked to an existing MycotoolsDB, unlink via:
+A MycotoolsDB can be initialized against an external `.mtdb` file — for example,
+to reproduce an analysis using another dataset. Note that this only assimilates
+NCBI and JGI genomes from the reference `.mtdb`.
+
+If you are currently linked to an existing MycotoolsDB, unlink first:
+
 ```bash
 mtdb -u
 ```
 
-To initialize a MycotoolsDB from a reference, appending necessary arguments:
+Then initialize from the reference, appending any necessary arguments:
+
 ```bash
 mtdb update -i <INIT_DIR> -r <REF.mtdb>
 ```
 
-If successful, a new MycotoolsDB will be initialized in `<INIT_DIR>`; to link back to any previously established MycotoolsDBs see how to [interface](https://github.com/xonq/mycotools/wiki/Usage#interfacing). 
-
-<br />
+On success, a new MycotoolsDB is initialized in `<INIT_DIR>`. To link back to a
+previously established MycotoolsDB, see
+[interfacing](https://github.com/xonq/mycotools/wiki/Usage#interfacing).
 
 ### Local initialization
-A MycotoolsDB can be initialized referencing a `predb.tsv` file by filling it
-out with the metadata of your local genomes. Mycotools requires an assembly
-*and* annotation for all genomes in the database.
+
+A MycotoolsDB can be initialized from a `predb.tsv` file describing your local
+genomes. Mycotools requires both an assembly *and* an annotation for every genome
+in the database.
+
+Generate a blank spreadsheet:
 
 ```bash
-mtdb predb2mtdb > predb.tsv # generate a blank spreadsheet
+mtdb predb > predb.tsv
 ```
 
-Once filled, you can initialize your primary MTDB referencing your metadata
+Once it is filled in, initialize your primary MTDB against the metadata
 spreadsheet:
 
 ```bash
-mtdb udpate -i <INIT_DIR> --predb predb.tsv
+mtdb update -i <INIT_DIR> --predb predb.tsv
 ```
 
-<br /><br />
-
 ## Updating
-To update MycotoolsDB:
+
+Update the MycotoolsDB:
 
 ```bash
 mtdb update -u
 ```
 
-To update the taxonomy of the primary MTDB:
+Update the taxonomy of the primary MTDB:
 
 ```bash
 mtdb update -t
 ```
 
-<br /><br />
-
 ## Interfacing
-`mtdb` is the MycotoolsDB central utility. It initializes interfacing with an established primary
-database or just prints the path of the primary database. MycotoolsDBs are labelled `YYYYmmdd.mtdb`.
+
+`mtdb` is the central MycotoolsDB utility. Run without arguments, it prints the
+path of the primary database (MycotoolsDBs are labeled `YYYYmmdd.mtdb`):
+
 ```bash
-mtdb
+$ mtdb
 /home/xonq/mtdb/mtdb/20210125.mtdb
 ```
 
-To add interfacing with a primary MTDB:
+To link to a primary MTDB:
+
 ```bash
-mtdb -i <DATABASE_BASE_DIRECTORY>
+mtdb -i <DATABASE_BASE_DIR>
 ```
 
-<br /><br />
-
 ## Managing
-To encrypt a local copy of your NCBI and JGI passwords for fast access, run:
+
+To encrypt a local copy of your NCBI and JGI passwords for fast access:
+
 ```bash
 mtdb manage -p
 ```
 
-This is necessary to submit jobs for scripts that require passwords. Such scripts 
-(like `mtdb update`) will need to receive a password from stdin e.g.:
+This is required to submit jobs for commands that need passwords. Such commands
+(for example `mtdb update`) receive the password from stdin:
 
 ```bash
 read -s PASSWORD
-<type password>
-printf '{"username":"myname","password":"%s"}' $PASSWORD | mtdb update -u
+# <type password>
+printf '{"username":"myname","password":"%s"}' "$PASSWORD" | mtdb update -u
 ```
 
-<br /><br />
-
 ## Querying
-`mtdb` can query ome codes. To obtain the whole row for an ome code, simply:
+
+`mtdb` can query ome codes. To obtain the entire row for an ome code:
+
 ```bash
 mtdb <OME>
 ```
 
-To obtain the specific file path for an ome file, append `.fna` (assembly),
-`.faa` (proteome), or `.gff3` (gene coordinates) to the ome:
+To obtain a specific file path for an ome, append `.fna` (assembly), `.faa`
+(proteome), or `.gff3` (gene coordinates):
+
 ```bash
 mtdb <OME>.<EXTENSION>
 ```
 
-Because you can obtain PATHs using `mtdb`, you can use basic bash functionality to work with the output, 
-e.g. to open in a text editor or to grep the file:
+Because `mtdb` returns paths, you can use standard shell utilities to work with
+the output — for example, to open the database in an editor or grep it:
+
 ```bash
 vim $(mtdb)
 grep 'Psilocybe' $(mtdb)
 ```
 
-NOTE: `grep` may yield non-specific taxonomy results, e.g. `grep Athelia
-$(mtdb)` will not only yield the genus *Athelia*, but also all members of the
-family Atheliaceae. See
-[mtdb extract](https://github.com/xonq/mycotools/wiki/Usage#creating-modular-databases)
-to extract based on taxonomy.
-
-<br /><br />
+> **Note:** `grep` may return non-specific taxonomy results. For example,
+> `grep Athelia $(mtdb)` yields not only the genus *Athelia* but also all members
+> of the family Atheliaceae. Use
+> [`mtdb extract`](https://github.com/xonq/mycotools/wiki/Usage#creating-modular-databases)
+> to subset by taxonomy precisely.
 
 ## Creating modular databases
-`mtdb extract` subsets lineages of interest from the primary MTDB. By default, this script will ignore use-restricted data - add `-n` to include use-restricted data if you are aware of and will respect the limitations of use-restricted data. Run `mtdb extract -h` to see all options.
 
-e.g. grab a database of a taxonomic order: 
+`mtdb extract` subsets lineages of interest from the primary MTDB. By default it
+ignores use-restricted data; add `-n` to include use-restricted data *only if you
+understand and will respect its limitations*. Run `mtdb extract -h` for all
+options.
+
+Extract a database for a taxonomic order:
+
 ```bash
 mtdb extract -l Atheliales > atheliales.mtdb
 ```
 
-grab all NCBI Aspergilli accessions: 
+Extract all NCBI *Aspergillus* accessions:
+
 ```bash
 mtdb extract -s ncbi -l aspergillus > aspergillus.mtdb_ncbi
-``` 
+```
 
-grab a list of orders from a file:
+Extract a list of orders from a file:
+
 ```bash
 mtdb extract -ll <TAX_FILE> > taxa.mtdb
 ```
 
-<br /><br />
-
-
 ## Acquiring database files
-Inputs a `.mtdb` file (by default uses the primary database), then symlinks the selected file types, hard copies the files, or prints their PATHs. A symlink is simply creating a placeholder file that links to the database file... this way it does not take up additional storage space like a hard copy does. However, editing symlinks will edit the original file, so *only hard copy `--hard` if you need to edit the files*.
 
-Let's say you want protein data from organisms in one family. First, you should extract a database of organisms you want:
+`mtdb files` takes a `.mtdb` file (the primary database by default) and either
+symlinks the selected file types, hard-copies them, or prints their paths. A
+symlink is a lightweight placeholder that points at the database file, so it does
+not consume additional storage the way a hard copy does. Because editing a
+symlink edits the original file, *only hard-copy (`--hard`) when you need to edit
+the files*.
+
+Suppose you want protein data for one family. First extract a database of the
+organisms of interest:
+
 ```bash
 mtdb extract -l Atheliaceae > atheliaceae.mtdb
 ```
 
-Then, run `db2files` to copy the protein fastas into the current directory (call `-h` to see all options):
+Then copy the protein fastas into the current directory (run `mtdb files -h` for
+all options):
+
 ```bash
-db2files -d atheliaceae.mtdb -p 
+mtdb files -d atheliaceae.mtdb -p
 ```
 
-Alternatively, if you just need the paths (links) to these files, simply run:
-```bash
-db2files -d atheliaceae.mtdb -p --print
-```
+Or, if you only need the paths (links) to these files:
 
-<br /><br />
+```bash
+mtdb files -d atheliaceae.mtdb -p --print
+```
 
 ## Adding local genomes
-To add in-house genomes *and* annotations (required) `mtdb predb2mtdb` will input your genome and
-metadata, curate, and prepare a database file to add to the database. The
-administrator will then take your database and add it to the primary MTDB.
+
+To add in-house genomes *and* annotations (both required), `mtdb predb`
+ingests your genome and metadata, curates them, and prepares a database file for
+integration. Your database administrator then adds the result to the primary
+MTDB.
 
 First, generate a predb spreadsheet:
+
 ```bash
-mtdb predb2mtdb > predb.tsv
+mtdb predb > predb.tsv
 ```
 
-The resulting `predb.tsv` can be filled in via spreadsheet software and
-exported as a tab delimited `.tsv`. Alternatively, use a plain text editor and
-separate by tabs. De novo annotations produced by Funannotate/Orthofiller must
-be filled in as "new" for the genomeSource column; *annotations directly
-derived from NCBI/JGI data need to be specified in genomeSource. Updates to
-existing database entries may not be automatically detected using the metadata,
-so please explicitly enter the current MTDB ome code you are updating in the
-`previous_ome` column.
+The resulting `predb.tsv` can be edited in spreadsheet software and exported as a
+tab-delimited `.tsv`, or edited directly in a plain-text editor (tab-separated).
+Note the following conventions for the `genomeSource` column:
 
-Next, generate a MycotoolsDB file from your completed predb, and notify your
+- De novo annotations produced by Funannotate/Orthofiller must be entered as
+  `new`.
+- Annotations derived directly from NCBI/JGI data must specify their source.
+- Updates to existing entries may not be detected automatically from metadata, so
+  enter the current MTDB ome code you are updating in the `previous_ome` column.
+
+Next, generate a MycotoolsDB file from your completed predb and notify your
 database administrator that it is ready for integration:
+
 ```bash
-mtdb predb2mtdb <PREDB.TSV>
+mtdb predb <PREDB.TSV>
 ```
 
-Finally, inform your database administrator that the database is ready for
-submission to the primary MTDB. Administrators will execute:
+Administrators finalize integration into the primary MTDB with:
+
 ```bash
 mtdb update -a <PREDB2DB.mtdb>
 ```
 
-<br /><br />
+## Converting genome codes to strain names
 
+`mycotools rename` substitutes MycotoolsDB ome codes (e.g. `fusgra1`) with
+taxonomic names (e.g. `Fusarium_graminearum_var._XYZ`) throughout an input file.
 
-## Converting genome code names to strain names
-Substitutes MycotoolsDB organism code names (e.g. `fusgra1`) for taxonomic information (e.g. Fusarium_graminearum_var._XYZ).
-
-e.g. to substitute ome for genus species and strain: `ome2name <INPUT> oa`
 ```bash
-ome2name -h
-Usage: ome2name <INPUTFILE> | ome2name <INPUTFILE> [MYCOTOOLSDB] asvg*&
-DEFAULTS: primary db, see script for default forbidden characters
-Input file to regex sub omes with their name.
-optional MycotoolsDB, string of forbidden characters
-"o" no ome | "g" no genus | "s" no species | "v" no strain | "a" no alternative ome
+mycotools rename <INPUT_FILE> [MYCOTOOLSDB] [FORBIDDEN_CHARS]
 ```
 
-<br /><br /><br />
+- `INPUT_FILE` — file in which ome codes are regex-substituted for names
+- `MYCOTOOLSDB` — optional `.mtdb` file (defaults to the primary database)
+- `FORBIDDEN_CHARS` — optional string of flag characters controlling which name
+  components are omitted:
 
-# SEQUENCE DATA TOOLS
+| Flag | Omits |
+| --- | --- |
+| `o` | ome code |
+| `g` | genus |
+| `s` | species |
+| `v` | strain |
+| `a` | source accession |
+
+For example, to substitute ome codes for genus, species, and strain (omitting the
+ome code and source accession):
+
+```bash
+mycotools rename <INPUT_FILE> oa
+```
+
+---
+
+# Sequence data tools
+
 ## Sequence data statistics
+
+Compute assembly or annotation statistics for a single file:
+
 ```bash
-assemblyStats <ASSEMBLY.fa>
-annotationStats <ANNOTATION.gff3>
+mycotools stats assembly <ASSEMBLY.fa>
+mycotools stats annotation <ANNOTATION.gff3>
 ```
 
-To obtain a table of annotation statistics, [create a mycotoolsDB](https://github.com/xonq/mycotools/wiki/Usage#creating-modular-databases) file with the organisms of interest and run:
+To obtain a table of statistics across many organisms,
+[create a MycotoolsDB](https://github.com/xonq/mycotools/wiki/Usage#creating-modular-databases)
+of the organisms of interest and pass it instead:
+
 ```bash
-assemblyStats <MYCOTOOLSDB.mtdb>
-annotationStats <MYCOTOOLSDB.mtdb>
+mycotools stats assembly <MTDB.mtdb>
+mycotools stats annotation <MTDB.mtdb>
 ```
 
-If you want to route the output to a file, simply redirect output by appending ` > <OUTPUTFILE>` to the command, or add an output file as the second argument
-
-
-<br /><br />
-
+To write the output to a file, redirect with `> <OUTPUT_FILE>` or supply an
+output file as the second argument.
 
 ## Downloading JGI/NCBI files
-These scripts input a MycotoolsDB or can be manually made as shown at the
-bottom of this section. Upon completion, they will output `predb.tsv` files
-that can be used to as a standard local genome metadata spreadsheet for 
-[adding local genomes to the primary MTDB](https://github.com/xonq/mycotools/wiki/Usage#adding-local-genomes).
 
-Say you want to grab transcript information from a genus, *Aspergillus*. First, extract entries in the database that are within *Aspergillus*:
+These commands take a MycotoolsDB (or a manually constructed input, shown at the
+end of this section). On completion, they emit `predb.tsv` files usable as a
+standard local-genome metadata spreadsheet for
+[adding local genomes](https://github.com/xonq/mycotools/wiki/Usage#adding-local-genomes).
+
+Suppose you want transcript data for the genus *Aspergillus*. First extract the
+relevant subset of the database:
+
 ```bash
-mtdb extract -l aspergillus > aspergillus.mtdb_ncbi
+mtdb extract -l aspergillus > aspergillus.mtdb
 ```
 
-If there are organisms you do not want in the extracted `.mtdb`s, delete their line(s) in the file. Next call `jgiDwnld -h` or `ncbiDwnld -h` to find the flags necessary to download the files you want. To download transcript data (and EST data for JGI) in your current directory:
+Delete the line(s) of any organisms you do not want. Run
+`mycotools download jgi -h` or `mycotools download ncbi -h` to find the flags for
+the files you need. Each downloader filters the input database to its own source,
+so the same extracted `.mtdb` can be passed to both. To download transcript data
+(and EST data for JGI) into the current directory:
+
 ```bash
-jgiDwnld -i aspergillus.mtdb_jgi -t -e
-ncbiDwnld -i aspergillus.mtdb_ncbi -t
+mycotools download jgi -i aspergillus.mtdb -t -e
+mycotools download ncbi -i aspergillus.mtdb -t
 ```
 
-To unzip all the files, run `gunzip <FILETYPE>/*.gz`. 
-To submit as a job (not recommended), you must create an encrypted MycotoolsDB passkey using [`mtdb manage`](https://github.com/xonq/mycotools/wiki/Usage#managing) and pass the password to stdin to these scripts.
+To unzip the results, run `gunzip <FILETYPE>/*.gz`.
 
-<br />
+To submit as a job (not recommended), create an encrypted MycotoolsDB passkey via
+[`mtdb manage`](https://github.com/xonq/mycotools/wiki/Usage#managing) and pass
+the password to these commands via stdin.
 
-These scripts can input assembly accessions (NCBI) or genome codes (JGI)
+Alternatively, the downloaders accept assembly accessions (NCBI) or genome codes
+(JGI) directly:
 
 `jgiGenomeCodes.txt`
+
 ```
 Abobi1
 Absrep1
@@ -332,70 +416,80 @@ Acain1
 ```
 
 `ncbiBioSamples.txt`
+
 ```
 SAMN15352002
 SAMN06205226
 SAMN02744098
 ```
 
-<br />
+### Downloading NCBI SRA reads
 
-You can download NCBI SRA's after downloading NCBI's SRA tools and making sure `fastq-dump` is in your PATH:
+After installing NCBI's SRA tools and confirming `fastq-dump` is on your `PATH`:
 
 ```bash
-ncbiDwnld --sra -i <REFERENCE>
+mycotools download ncbi --sra -i <REFERENCE>
 ```
 
-You can create a file with SRA ID's or BioProject, etc. Basically any query that is unique and sufficient to acquire the SRRs of interest. For paired-end reads, include `-pe`.
-
-<br /><br />
-
+The reference may contain SRA IDs, a BioProject, or any query that uniquely
+resolves to the SRRs of interest. For paired-end reads, add `-pe`.
 
 ## Acquiring accessions in fasta, gff, and gbk format
-All Mycotools accessions - assembly or protein - are `<ome>_<acc>` where "ome"
-is the MTDB genome codename and "acc" is the accession.
-Let's say you want to query *Panaeolus cyanescens'* (ome: pancya1) PsiD and the NCBI accession is "PPQ80975.1"
 
-Prepend the ome codename to "_" and the accession and grab it from the MTDB:
+All Mycotools accessions — assembly or protein — take the form `<OME>_<ACC>`,
+where `OME` is the MTDB genome codename and `ACC` is the accession. Suppose you
+want *Panaeolus cyanescens* (ome `pancya1`) PsiD, whose NCBI accession is
+`PPQ80975.1`.
+
+Accession retrieval is available through the `mtdb accession` subcommand (alias
+`mtdb a`), with a format subcommand for each output: `fa`, `gff`, `gbk`, and
+`locus`. Run `mtdb accession -h` for the format list, or
+`mtdb accession <FORMAT> -h` (e.g. `mtdb accession gff -h`) for a format's
+options.
+
+Prepend the ome codename and `_` to the accession, then retrieve it from the MTDB:
+
 ```bash
-acc2gff -a pancya1_PPQ80975.1
-acc2fa -a pancya1_PPQ80975.1
-acc2gbk -a pancya1_PPQ80975.1
+mtdb accession gff -a pancya1_PPQ80975.1
+mtdb accession fa  -a pancya1_PPQ80975.1
+mtdb accession gbk -a pancya1_PPQ80975.1
 ```
 
-To output to file, simply append `> <FILENAME>` to your command. 
+To write to a file, append `> <FILENAME>`.
 
-If you have a list of accessions, create an input file with the accessions separated by new lines then run:
+For a list of accessions, create an input file with one accession per line:
+
 ```bash
-acc2gff -i <INPUTFILE>
-acc2fa -i <INPUTFILE>
-acc2gbk -i <INPUTFILE>
+mtdb accession gff -i <INPUT_FILE>
+mtdb accession fa  -i <INPUT_FILE>
+mtdb accession gbk -i <INPUT_FILE>
 ```
 
-Alternatively, input accessions from stdin:
-```bash
-echo "pancya1_PPQ80975.1" | acc2gbk -a -
-```
+Or supply accessions from stdin (note the `-` argument):
 
-<br />
+```bash
+echo "pancya1_PPQ80975.1" | mtdb accession gbk -a -
+```
 
 ### Full genome GenBanks
-Full genome GenBanks (GBKs) are not available by default to save space.
-To retrieve a full genome GBK, simply append `--full` to the `acc2gbk`
-command and change `-a` from an accession to an ome code.
+
+Full genome GenBanks (GBKs) are not produced by default, to save space. To
+retrieve one, append `--full` to `mtdb accession gbk` and change `-a` from an
+accession to an ome code:
 
 ```bash
-acc2gbk -f -a athter2.2 > athter2.2.full.gbk
+mtdb accession gbk -f -a athter2.2 > athter2.2.full.gbk
 ```
 
-<br />
-
 ### Acquiring loci
-Grab loci the same as above within a set number of genes or nucleotides (`-n`) plus or minus:
 
-list proximal +/- 5Kb from accession to standard out; NOTE `-n` for nucleotide:
+Retrieve loci as above, bounded by a number of genes or nucleotides (`-n`) plus or
+minus a focal accession.
+
+List genes within +/- 5 kb of an accession (note `-n` for nucleotides):
+
 ```bash
-acc2locus -a fibpsy1_906341 -p 5000 -n
+$ mtdb accession locus -a fibpsy1_906341 -p 5000 -n
 fibpsy1_809145
 fibpsy1_923701
 fibpsy1_771516
@@ -405,9 +499,10 @@ fibpsy1_846242
 fibpsy1_138
 ```
 
-list proximal +/- 5 genes to standard out; NOTE no `-n`:
+List genes within +/- 5 genes of an accession (note the absence of `-n`):
+
 ```bash
-acc2locus -a fibpsy1_906341 -p 5
+$ mtdb accession locus -a fibpsy1_906341 -p 5
 fibpsy1_880711
 fibpsy1_846234
 fibpsy1_809145
@@ -421,9 +516,10 @@ fibpsy1_942299
 fibpsy1_906343
 ```
 
-grab genes between two accessions; NOTE `-b` for between:
+Retrieve genes between two accessions (note `-b` for between):
+
 ```bash
-acc2locus -a "psicub1_30114 psicub1_87205" -b
+$ mtdb accession locus -a "psicub1_30114 psicub1_87205" -b
 psicub1_30114
 psicub1_72370
 psicub1_30121
@@ -432,378 +528,372 @@ psicub1_72373
 psicub1_87205
 ```
 
-Generate a genbank from the locus (useful for `clinker`):
-```bash
-acc2locus -a <OME>_<ACC> -p 5 | acc2gbk -a -
-```
-
-Output GFFs and protein fastas for the locus:
-```bash
-acc2locus -a <OME>_<ACC> -p 5 --ome
-```
-
-<br /><br />
-
-## Extracting coordinates from fasta
+Generate a GenBank from a locus (useful for `clinker`):
 
 ```bash
-coords2fa -h
-
-Input nucleotide fasta/tsv input, extract coordinates
-coords2fa <FA> <SEQID> <START_COORD> <END_COORD> <STRAND_SENSE>
-Extract full sequence from sense strand: coords2fa test.fna scaffold_20 0 -1
-Extract coordinates from antisense strand: coords2fa test.fna scaffold_20 69 420 -
-
-
-Bulk extraction tab delimitted row format:
-#fasta_path   sequence_id     start_coordinate        end_coordinate  strand_sense
-
-coords2fa coords.tsv
+mtdb accession locus -a <OME>_<ACC> -p 5 | mtdb accession gbk -a -
 ```
 
-<br /><br />
-
-## Extracting sequences from GFF coordinates 
-`gff2seq` will extract the nucleotide or amino acid sequences associated with a gene coordinates `gff` file. Accepts optional flanking nucleotide plus/minus to extract from flanks of coordinates. `gff2seq` will extract flanks independently for each sequence ID (column 1) within the `gff`. Coding or noncoding regions can be specified. If `--intergenic` is called then only the first and last gene for each fasta
-sequence are considered.
-
-e.g. extract nucleotide sequences and 1 kilobase flanks and noncoding regions within the following genes:
+Output GFFs and protein fastas for a locus:
 
 ```bash
-gff2seq -g <.GFF3> -a <.FNA> -nc -pm 1000 -n
+mtdb accession locus -a <OME>_<ACC> -p 5 --ome
 ```
 
+## Extracting coordinates from a fasta
 
-<br /><br />
-
-## Adding corrected/new gene models to database
-This script will add new and corrected gene models to a full genome gff.
-Overlapping coordinates can be removed and an update file for the primary MTDB  is optionally generated.
-
-To add corrected genes from an `exonerate`-derived gff to a MycotoolsDB `gff` and prepare a database update:
-
-`add2gff -i <EXONERATE_GFF> -a $(mtdb <OME>.gff3) -u`
-
-NOTE: database administrators will need to finalize the updates to propagate
-the data to the primary database via:
+`mycotools seq coords` extracts subsequences from a nucleotide fasta by
+coordinate.
 
 ```bash
-mtdb update -a <ADD2GFF.mtdb>
+mycotools seq coords <FASTA> <SEQ_ID> <START> <END> <STRAND>
 ```
 
-<br /><br />
-
-## Visualizing Loci
-This script will input a .gff3, or new line-delimited list of .gff3 paths, 
-and for each contig output an SVG of the locus annotated by function retrieved 
-from the 'product=' field. 
-
-<br />
-
-e.g. make an SVG from a GFF3: `gff2svg -g <MY.gff3>`
-
-make SVGs for all GFF3s in a new line delimited list with width set to 20:
+Extract a full sequence from the sense strand (`0 -1` spans the entire contig):
 
 ```bash
-gff2svg -i <LISTOFGFF3.nsv> -o <OUTPUT_DIR> -w 20
+mycotools seq coords assembly.fna scaffold_20 0 -1
 ```
 
+Extract a coordinate range from the antisense strand:
 
-<br /><br /><br />
+```bash
+mycotools seq coords assembly.fna scaffold_20 69 420 -
+```
 
-# EVOLUTIONARY ANALYSIS TOOLS
-## Homolog search MycotoolsDB
-`db2search` will execute `hmmer`, `blast`, `diamond`, or `mmseqs`, query an input fasta, and output a results fasta for each accession in the query.
+For bulk extraction, supply a tab-delimited table with one region per row:
 
-<br /><br />
+```
+#fasta_path   sequence_id   start_coordinate   end_coordinate   strand_sense   [concat_id]
+```
+
+```bash
+mycotools seq coords coords.tsv
+```
+
+## Extracting sequences from GFF coordinates
+
+`mycotools seq gff` extracts the nucleotide or amino-acid sequences associated
+with a gene-coordinates `gff` file. It accepts optional flanking nucleotides
+(plus/minus) and extracts flanks independently for each sequence ID (column 1)
+within the `gff`. Coding or noncoding regions may be specified. With
+`--intergenic`, only the first and last gene of each fasta sequence are
+considered.
+
+For example, extract nucleotide sequences with 1 kb flanks, including noncoding
+regions, for the genes in a `gff`:
+
+```bash
+mycotools seq gff -g <.GFF3> -a <.FNA> -nc -pm 1000 -n
+```
+
+## Adding corrected/new gene models to the database
+
+`mycotools gff add` adds new and corrected gene models to a full-genome gff.
+Overlapping coordinates can be removed, and an update file for the primary MTDB is
+optionally generated.
+
+To add corrected genes from an `exonerate`-derived gff to a MycotoolsDB `gff` and
+prepare a database update:
+
+```bash
+mycotools gff add -i <EXONERATE_GFF> -a $(mtdb <OME>.gff3) -u
+```
+
+> Database administrators must finalize the update to propagate the data to the
+> primary database:
+>
+> ```bash
+> mtdb update -a <ADD2GFF.mtdb>
+> ```
+
+## Visualizing loci
+
+`mycotools gff svg` takes a `.gff3` — or a newline-delimited list of `.gff3`
+paths — and, for each contig, outputs an SVG of the locus annotated by function
+from the `product=` field.
+
+Render an SVG from a single GFF3:
+
+```bash
+mycotools gff svg -g <MY.gff3>
+```
+
+Render SVGs for every GFF3 in a newline-delimited list, with width set to 20:
+
+```bash
+mycotools gff svg -i <LIST_OF_GFF3.nsv> -o <OUTPUT_DIR> -w 20
+```
+
+---
+
+# Evolutionary analysis tools
+
+## Homolog search of the MycotoolsDB
+
+`mycotools homology db` runs `hmmer`, `blast`, `diamond`, or `mmseqs`, queries an
+input fasta, and outputs a results fasta for each accession in the query.
 
 ## Homology group, single-copy ortholog, and pangenome circumscription
-`db2hgs` can circumscribe homology groups using `mmseqs cluster` to cluster
-protein sequences via amino acid similarity. This algorithm will output a crude
-pangenome circumscription, homology groups that contain gene families in
-single-copy abundance across the dataset, and optionally near single-copy
-homology groups that meet criteria for median genes/HG in each genome (`-e`)
-and standard deviation (`-s`). This script is useful for large-scale homology
-group circumscription, and a crude single-copy ortholog
+
+`mycotools cluster db` circumscribes homology groups using `mmseqs cluster` to
+group protein sequences by amino-acid similarity. It outputs a crude pangenome
+circumscription, homology groups present in single-copy across the dataset, and —
+optionally — near single-copy homology groups meeting criteria for median
+genes/HG per genome (`-e`) and standard deviation (`-s`). This is useful for
+large-scale homology group circumscription and as a crude single-copy ortholog
 inference module.
 
-<br /><br />
-
 ## Phylogenetic tree building
-`fa2tree` will input a fasta file or directory of fasta files, trim, and
-generate trees. 
 
-Information on a complete [phylogenetic
-pipeline](https://github.com/xonq/mycotools/wiki/Usage#mycotools-pipelining) is elaborated below.
+`mycotools phylo tree` takes a fasta file or a directory of fasta files, trims,
+and builds trees. See the complete
+[phylogenetic pipeline](https://github.com/xonq/mycotools/wiki/Usage#phylogenetic-analysis)
+below.
 
-<br />
+Swiftly construct a FastTree from a fasta:
 
-e.g. Swiftly construct a fastree from a fasta
 ```bash
-fa2tree -i <FASTA>.fa --fast
+mycotools phylo tree -i <FASTA>.fa --fast
 ```
 
-Prepare a robust IQ-TREE for slurm job submission
+Prepare a robust IQ-TREE for SLURM job submission:
+
 ```bash
-fa2tree -i <FASTA> -s -A PAS1046
+mycotools phylo tree -i <FASTA> -s -A PAS1046
 ```
 
-Construct a multigene phylogeny with independent evolutionary models for each gene
+Construct a multigene phylogeny with independent evolutionary models per gene:
+
 ```bash
-fa2tree -i <FASTA_DIR> -p
+mycotools phylo tree -i <FASTA_DIR> -p
 ```
 
-The final IQ-TREE file you want is `*.contree`; fastree is a `.treefile`
-View your trees using [FigTree](https://github.com/rambaut/figtree/releases).
-
-<br /><br />
+The final IQ-TREE file is `*.contree`; the FastTree output is a `.treefile`. View
+trees with [FigTree](https://github.com/rambaut/figtree/releases).
 
 ## Microsynteny tree building
+
 A microsynteny tree recapitulates the divergence in gene order between species.
-Mycotools implements a maximum-likelihood microsynteny tree reconstruction
-algorithm from a binary trait alignment of the presence-absence of combinations
-of gene families in focal neighborhoods. `db2microsyntree` attempts to
-determine these focal neighborhoods around gene families that exist in
-single-copy across the dataset, though it is ideal to manually input a set of
-focal genes via `-f`. The neighborhoods used in the presence-absence alignment
-are derived from pairs of gene families that include a focal gene family within
-an 11 gene sliding window, which can be adjusted with `-w`. The tree is then
-built from this binary alignment via IQ-TREE2 using a general time-rate reversible model with ascertainment bias
-correction.
+Mycotools implements a maximum-likelihood microsynteny tree reconstruction from a
+binary trait alignment of the presence/absence of combinations of gene families
+in focal neighborhoods.
 
-`db2microsyntree -d <MTDB> -f <FILE_OF_SCOs> -t
-<PHYLOGENOMIC_NEWICK_CONSTRAINT>`
+`mycotools phylo synteny` attempts to determine these focal neighborhoods around
+gene families that exist in single-copy across the dataset, though it is ideal to
+manually supply a set of focal genes via `-f`. The neighborhoods used in the
+presence/absence alignment are derived from pairs of gene families that include a
+focal gene family within an 11-gene sliding window (adjustable with `-w`). The
+tree is then built from this binary alignment via IQ-TREE2 using a general
+time-reversible model with ascertainment-bias correction.
 
-<br /><br />
+```bash
+mycotools phylo synteny -d <MTDB> -f <FILE_OF_SCOs> -t <PHYLOGENOMIC_NEWICK_CONSTRAINT>
+```
 
 ## Sequence similarity clustering
+
 Some gene families (e.g. P450s) have many highly identical homologs, which
-is problematic for conducting phylogenetic analysis and manipulating these large datasets. 
-`fa2clus` invokes sequence clustering algorithms to systematically truncate your dataset
-without constructing a phylogeny. `fa2clus` optionally implements an automated iterative 
-approach to obtaining a cluster of minimum - maximum size with the gene of interest.
+complicates phylogenetic analysis and the handling of large datasets.
+`mycotools cluster fasta` invokes sequence-clustering algorithms to systematically
+truncate a dataset without constructing a phylogeny. It optionally implements an
+automated, iterative approach to obtaining a cluster of a minimum-to-maximum size
+that contains the gene of interest.
 
-For hierarchical agglomerative clustering: `fa2clus` will either take a `fasta` and generate a distance matrix using 
-`usearch calc_distmx` by default or the % identity of `diamond` alignments.
-Then, cluster sequences via hierarchical agglomerative clustering and output a
-`.clus` file of cluster assignments and `.newick` dendrogram. 
+For hierarchical agglomerative clustering, `mycotools cluster fasta` either takes
+a fasta and generates a distance matrix (via `usearch calc_distmx` by default, or
+the percent identity of `diamond` alignments), then clusters sequences and outputs
+a `.clus` file of cluster assignments and a `.newick` dendrogram.
 
-Please note that sequence similarity clustering is using a heuristic, sequence
-similarity, as a proxy of relatedness. Therefore, sequence similarity
-clustering may remove closely related sequences in cases where the inputted number of
-genes is much greater than the maximum cluster constraint and/or if there are
-not highly similar sequences around the gene of interest
+> **Note:** sequence-similarity clustering uses a heuristic — sequence similarity
+> — as a proxy for relatedness. It may therefore remove closely related sequences
+> when the number of input genes greatly exceeds the maximum cluster constraint,
+> or when there are no highly similar sequences around the gene of interest.
 
-To run `mmseqs cluster` on a faster with minimum 20% query coverage and minimum 30% AA identity
+Run `mmseqs cluster` on a fasta with a minimum 20% query coverage and 30% amino-
+acid identity:
 
 ```bash
-fa2clus -f <FASTA>.fa -m 0.2 -x 0.3
+mycotools cluster fasta -f <FASTA>.fa -m 0.2 -x 0.3
 ```
 
-Iteratively cluster until a cluster size of 50-200 genes is achieved:
+Iteratively cluster until a cluster of 50–200 genes is achieved:
+
 ```bash
-fa2clus -f <FASTA> -m 0.2 -x 0.3 --iterative <FOCAL_GENE> --minseq 50 --maxseq 200
+mycotools cluster fasta -f <FASTA> -m 0.2 -x 0.3 \
+    --iterative <FOCAL_GENE> --minseq 50 --maxseq 200
 ```
 
-<br /><br />
+## Gene cluster phylogenetic and synteny analysis
 
+<img align="left" src="https://github.com/xonq/mycotools/blob/master/misc/crap_example.png?raw=true" alt="Extracted clade of CRAP pipeline" height="450" width="578">
 
-## Gene cluster phylogenetic and synteny analysis 
-
-<img align="left"
-src="https://github.com/xonq/mycotools/blob/master/misc/crap_example.png?raw=true"
-alt="Extracted clade of CRAP pipeline" height="450" width="578">
-
-CRAP, adopted and expanded from [Slot & Rokas implementation](https://doi.org/10.1016/j.cub.2010.12.020),
+CRAP — adapted and expanded from the
+[Slot & Rokas implementation](https://doi.org/10.1016/j.cub.2010.12.020) —
 reconstructs and visualizes gene cluster phylogenies to study gene cluster
-evolution on a gene-by-gene basis. CRAP will: 
+evolution on a gene-by-gene basis. `mycotools phylo crap` will:
 
-1) input a cluster query and use a search algorithm (BLAST/mmseqs/Diamond)
-or orthogroup-based approach to find homologs in the MycotoolsDB
+1. Take a cluster query and use a search algorithm (BLAST/mmseqs/Diamond) or an
+   orthogroup-based approach to find homologs in the MycotoolsDB.
+2. Apply sequence-similarity clustering to truncate the sequence set and detect
+   outgroups.
+3. Construct phylogenies of each query sequence.
+4. Map locus synteny diagrams onto the tips of the phylogenies.
 
-2) implement sequence similarity clustering to truncate the sequence set 
-and detect outgroups. NOTE: sequence similarity clustering can sometimes remove close homologs
-if there are too many sequences analyzed relative to the set maximum sequences. 
+`mycotools phylo crap` operates on a query of MycotoolsDB accessions or a
+standalone multifasta of external accessions. Following homolog acquisition, it
+submits each set of hits for tree building, or for sequence-similarity clustering
+if the number of sequences exceeds the specified maximum (`-m`).
 
-3) construct phylogenies of each query sequence
+> Sequence-similarity clustering can occasionally remove close homologs when too
+> many sequences are analyzed relative to the maximum.
 
-4) map locus synteny diagrams onto the tips of the phylogenies.
+By default, `mycotools phylo crap` constructs trees with FastTree. Alternatively,
+specify `-i`/`--iqtree` to construct a robust IQ-TREE with 1000-bootstrap-
+iteration support values.
 
-`crap` can operate on a query of MycotoolsDB accessions or a standalone
-multifasta input of external accessions. Following homolog acquisition,
-`crap` will submit each set of hits for tree building or sequence similarity
-clustering if the number of sequences exceeds the inputted maximum 
-(`-m`).
+To search an extracted sub-MycotoolsDB with `blastp` and build phylogenies with
+FastTree:
 
-By default, `crap` will construct trees using fasttree.
-Alternatively, CRAP can construct a robust IQ-TREE with 1000 boostrap iteration support values
-by specifying `-i`/`--iqtree`.
-
-<br />
-
-To search an extracted sub-MycotoolsDB using `blastp` and create phylogenies with `fasttree`:
 ```bash
 mtdb extract --lineage Basidiomycota > basi.mtdb
-crap -q <QUERYGENES> -d basi.mtdb -s blastp --bitscore 40 --cpu 12
+mycotools phylo crap -q <QUERY_GENES> -d basi.mtdb -s blastp --bitscore 40 --cpu 12
 ```
 
-<br /><br /><br />
+---
 
-# MYCOTOOLS PIPELINING
-## Shell Pipelining with Mycotools
-Mycotools is designed to enable pipelining in Linux shells as well as python.
+# Mycotools pipelining
 
-For scripts such as `acc2fa/acc2gbk/acc2gff/acc2locus`, the input is an accession or set of
-accessions, and can be piped in via standard input. *All scripts that accept
-standard input (stdin) will require "-" as the input argument.* 
-Stdin access allows you can to chain commands and swiftly generate the necessary
-input for downstream analysis.
+## Shell pipelining
 
-Say you want to see if an accession of interest is part of a gene cluster. Run a CRAP
-around accessions within 20 kb +/- your gene of interest:
-```
-acc2locus -a athter2_3 -n -p 20000 | crap -q - <ARGS>
-```
+Mycotools is designed to enable pipelining in both Linux shells and Python.
 
-Create a file of query genes from the CRAP output, extract locus accessions for each gene,
-and output a genbank for each locus:
+For commands such as `mtdb accession fa/gbk/gff/locus`, the input is an accession
+or set of accessions and can be piped in via standard input. *Every command that
+accepts stdin requires `-` as the input argument.* This lets you chain commands
+and quickly generate the input for downstream analysis.
+
+Suppose you want to see whether an accession of interest belongs to a gene
+cluster. Run CRAP on the accessions within +/- 20 kb of your gene of interest:
 
 ```bash
-for acc in $(cat <INPUT_FILE>)
-do 
-  acc2locus -a $acc -p 20000 -n | acc2gbk -a - > $acc.locus.gbk 
+mtdb accession locus -a athter2_3 -n -p 20000 | mycotools phylo crap -q - <ARGS>
+```
+
+Create a file of query genes from the CRAP output, extract locus accessions for
+each gene, and output a GenBank for each locus:
+
+```bash
+for acc in $(cat <INPUT_FILE>); do
+    mtdb accession locus -a "$acc" -p 20000 -n | mtdb accession gbk -a - > "$acc.locus.gbk"
 done
 ```
 
-<br />
-
 ## Phylogenetic analysis
 
-Despite the benefits of increased sampling, there are two prominent problems
-large samples create in phylogenetic analysis: 1) large alignments
-lose resolution because they must consider many sequences and 2) analysis
-time increases with sample size. 
-For a small set of genes, such as ITS, one can usually assume that the gene family is 
-conserved, so the dataset can be cut down to closely 
-related organisms. For most other genes, it is not valid to assume the gene family
-is conserved because horizontal transfer can lead to unexpected distributions.
+Despite the benefits of increased sampling, large samples create two problems for
+phylogenetic analysis: large alignments lose resolution because they must consider
+many sequences, and analysis time increases with sample size.
 
-It is thus sometimes necessary to balance alignment resolution and computational
-tractability by systematically truncating the dataset into subset of gene homologs. 
-This is accomplished in Mycotools by iteratively constructing phylogenies, 
-identifying and extracting clades of homologs,
-and repeating until a manageable tree is obtained. On its own, this analysis requires 
-elaborate integration of multiple independent softwares, but Mycotools takes care of most of this.
+For a small set of genes such as ITS, one can usually assume the gene family is
+conserved, so the dataset can be cut down to closely related organisms. For most
+other genes this assumption is invalid, because horizontal transfer can lead to
+unexpected distributions.
 
-<br />
+It is therefore sometimes necessary to balance alignment resolution against
+computational tractability by systematically truncating the dataset into subsets
+of gene homologs. Mycotools accomplishes this by iteratively constructing
+phylogenies, identifying and extracting clades of homologs, and repeating until a
+manageable tree is obtained. On its own this requires elaborate integration of
+multiple independent tools, but Mycotools handles most of it.
 
-For example, acquire a set of homologs for a gene family of interest by BLASTing a representative
-query protein sequence. 
+For example, to acquire a set of homologs for a gene family by searching a
+representative query protein sequence:
 
-1. extract a database of published sequences, or use other arguments to extract
-other organisms of interest
+1. Extract a database of published sequences (or use other arguments to extract
+   organisms of interest):
 
-```bash
-mtdb extract > pub.mtdb
-```
+   ```bash
+   mtdb extract > pub.mtdb
+   ```
 
-<br />
+2. Obtain gene homologs with an e-value threshold of 10<sup>-2</sup>:
 
-2. obtain gene homologs using `db2search` with an e-value threshold of 10<sup>-2</sup>:
+   ```bash
+   mycotools homology db -d pub.mtdb -e 2 -q <QUERY>
+   ```
 
-```bash
-db2search -d pub.mtdb -e 2 -q <QUERY>
-```
+3. If there are more than 1000 homologs, truncate them around a focal gene to
+   between 50 and 500 genes:
 
-3. If there are more than 1000 homologs, truncate the resulting homologs around a gene of 
-interest between 50 and 500 genes:
+   ```bash
+   mycotools cluster fasta -f <FASTA>.fa --min_seq 50 --max_seq 500 -i <FOCAL_GENE>
+   ```
 
-```bash
-fa2clus -f <FASTA>.fa --min_seq 50 --max_seq 500 -i <FOCAL_GENE>
-```
+4. If there are fewer than 1000 homologs, construct a FastTree (`-f`, for many
+   samples) or omit that parameter for a robust IQ-TREE:
 
-4. If there are less than 1000 homologs, construct a fastree, `-f`, if there are many samples,
-or remove that parameter for a robust IQ-TREE.
+   ```bash
+   mycotools phylo tree -i <FASTA>.fa
+   ```
 
-```bash
-fa2tree -i <FASTA>.fa 
-```
-
-5. If the phylogeny can be improved, extract a highly supported node from 4 and reconstruct,
-or systematically truncate the dataset with 3 and reconstruct.
-
-<br />
+5. If the phylogeny can be improved, extract a highly supported node from step 4
+   and reconstruct, or systematically truncate the dataset with step 3 and
+   reconstruct.
 
 ## Phylogenomic analysis
-### Phylogenomic tree from single-copy genes
-Identify single-copy, or near single-copy, gene families from a MycotoolsDB
-(omit `-d` if using the full database):
 
-```
-db2hgs -d <MTDB_file>
+### Phylogenomic tree from single-copy genes
+
+Identify single-copy (or near single-copy) gene families from a MycotoolsDB (omit
+`-d` to use the full database):
+
+```bash
+mycotools cluster db -d <MTDB>
 ```
 
 Build a multi-gene partition phylogenomic tree from the inferred single-copy
 orthologs:
 
+```bash
+mycotools phylo tree -p -i db2hgs_<YYYYmmdd>/single_copy_genes/ -c <CPUS>
 ```
-fa2tree -p -i db2hgs_<YYYmmdd>/single_copy_genes/ -c <CPUS>
-```
-
-<br />
 
 ### Phylogenomic tree from near single-copy genes
-Sometimes single-copy gene families do not exist because of copy number
-variation, or absence in some genomes. This is particularly relevant for
-datasets that include a broad taxonomic sample. Identify near single-copy gene families by specifying criteria for the maximum
-median genes per homology group, standard deviation, and minimum percent of genomes the 
-homology group must be present in. A full list of parameters for this option is
-available from the `db2hgs -h` help menu.
 
-```
-db2hgs -d <MTDB_file> <NEAR_SINGLE-COPY_PARAMETERS> --hmm
-```
+Sometimes single-copy gene families do not exist because of copy-number variation
+or absence in some genomes — particularly relevant for broad taxonomic samples.
+Identify near single-copy gene families by specifying criteria for the maximum
+median genes per homology group, the standard deviation, and the minimum percent
+of genomes in which the homology group must be present. See `mycotools cluster
+db -h` for the full parameter list.
 
-Use the HMMs of the near single-copy genes to identify the best hits for these
-genes in your inputted genomes
-
-```
-db2search -a hmmsearch -q db2hgs_<YYYYmmdd>/hmm/*hmm -d <MTDB_file> -m 1
+```bash
+mycotools cluster db -d <MTDB> <NEAR_SINGLE_COPY_PARAMETERS> --hmm
 ```
 
-Build a phylogenomic tree from the best hits output
-```
-fa2tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
+Use the HMMs of the near single-copy genes to identify the best hits in your
+genomes:
+
+```bash
+mycotools homology db -a hmmsearch -q db2hgs_<YYYYmmdd>/hmm/*hmm -d <MTDB> -m 1
 ```
 
-<br />
+Build a phylogenomic tree from the best-hits output:
+
+```bash
+mycotools phylo tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
+```
 
 ### Phylogenomic tree from predetermined near single-copy genes
-Download the HMM that includes 14 near single-copy protein models found in
-Fungi and search for the best hit of these proteins in your dataset.
 
-```
+Download the HMM of 14 near single-copy protein models found in Fungi and search
+for the best hit of each in your dataset:
+
+```bash
 wget https://raw.githubusercontent.com/xonq/mycotools/master/test/scos.hmm
-db2search -d <MTDB_file> -a hmmsearch -q scos.hmm -m 1
-fa2tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
+mycotools homology db -d <MTDB> -a hmmsearch -q scos.hmm -m 1
+mycotools phylo tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
 ```
 
 <img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/ablogo.png">
-
-<br /><br /><br /><br /><br /><br /><br /><br /><br />
-
-# TODO
-- [ ] add ncbiAcc2fa
-- [x] separate better/organize into wiki
-- [x] document clinker pipeline
-- [x] add images of pipeline output
-- [ ] fa2hmmer2fa annotation
-- [x] update crap information
-- [ ] eggnog to synteny diagram
-- [ ] overview of mycotools scripts functions, e.g. resume on -o, output standards
-- [x] update phylogenetic pipeline with fa2clus renovations
-- [x] add partition analysis tutorial
-- [ ] discuss output in crap
-- [ ] add bioreform
-- [x] convert to wiki
-- [ ] add caveats to outputs of fa2clus, crap, etc

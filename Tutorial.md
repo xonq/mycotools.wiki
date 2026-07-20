@@ -8,6 +8,15 @@ Full descriptions of the scripts can be reviewed using their help menu
 (`-h`/`--help`) and/or reviewing the [usage
 guide](https://github.com/xonq/mycotools/wiki/Usage).
 
+> ⚠️ **NOTE:** Several commands have changed as of Mycotools v2+. Database
+> utilities that were once standalone scripts are now `mtdb` subcommands (e.g.
+> `update_mtdb` → `mtdb update`, `extract_mtdb` → `mtdb extract`), and accession
+> retrieval is now nested under `mtdb accession <FORMAT>` (e.g. `acc2fa` →
+> `mtdb accession fa`, `acc2locus` → `mtdb accession locus`). If a command below
+> does not behave as expected, confirm the current invocation in the [usage
+> guide](https://github.com/xonq/mycotools/wiki/Usage) and via the command's own
+> `-h`/`--help` menu.
+
 <br /><br />
 
 # VIDEO
@@ -104,11 +113,11 @@ jgiDwnld -i Ustbr1 -a -g
 
 This script will output a `predb` file that is ready for assimilating into the
 database. If you wanted to add your own genomes, you would fill out one of
-these files manually by generating a blank copy via `mtdb predb2mtdb > predb.tsv`,
+these files manually by generating a blank copy via `mtdb predb > predb.tsv`,
 then running the following commands as we will here:
 
 ```bash
-# curate the data via predb2mtdb
+# curate the data via mtdb predb
 mtdb p Ustbr1.predb.tsv
 
 # add the curated data to the primary MTDB
@@ -251,11 +260,11 @@ assimilation in our dataset.
 
 First, we need to identify homologs of this gene across our database. We will
 do this by implementing a BLAST search of the protein sequence. We obtain the
-protein sequence using a handy command, `acc2fa`.
+protein sequence using a handy command, `mtdb accession fa`.
 
 ```bash
 # extract the protein accession of interest
-acc2fa -a ustbro1_1795 > ustbro1_1795.faa
+mtdb accession fa -a ustbro1_1795 > ustbro1_1795.faa
 
 # run a blast search on this gene against the primary MTDB
 db2search -a blastp -q ustbro1_1795.faa -e 2
@@ -296,7 +305,7 @@ locus, then inputting it into the CRAP pipeline:
 
 ```bash
 # extract a locus of interest, and store in a file
-acc2locus -a ustbro1_1795 -p 1 > nitrate_cluster.txt
+mtdb accession locus -a ustbro1_1795 -p 1 > nitrate_cluster.txt
 
 # run the CRAP analysis
 crap -q nitrate_cluster.txt -s blastp
@@ -331,7 +340,7 @@ mkdir clinker_<YYYYmmdd>
 Then generate GenBanks of each locus file using some basic BASH scripting:
 
 ```bash
-for i in crap_<YYYYmmdd>/loci/*txt; do o=$(basename ${i} .txt); acc2gbk -i ${i}
+for i in crap_<YYYYmmdd>/loci/*txt; do o=$(basename ${i} .txt); mtdb accession gbk -i ${i}
 > clinker_<YYYYmmdd>/${o}.gbk; done
 ```
 

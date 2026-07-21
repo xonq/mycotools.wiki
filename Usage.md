@@ -1,4 +1,4 @@
-![Mycotools](https://gitlab.com/xonq/mycotools/-/raw/master/misc/pictogo.png)
+![Mycotools](https://raw.githubusercontent.com/xonq/mycotools/master/misc/pictogo.png)
 
 # Overview
 
@@ -13,7 +13,7 @@ guarantee that these commands will work with arbitrary external files. For the
 rationale behind this design, see the
 [MycotoolsDB guide](https://github.com/xonq/mycotools/wiki/MycotoolsDB).
 
-![Analysis examples](https://github.com/xonq/mycotools/blob/master/misc/examples.png?raw=true)
+![Analysis examples](https://raw.githubusercontent.com/xonq/mycotools/master/misc/examples.png)
 
 **Contents**
 
@@ -404,8 +404,8 @@ To submit as a job (not recommended), create an encrypted MycotoolsDB passkey vi
 [`mtdb manage`](https://github.com/xonq/mycotools/wiki/Usage#managing) and pass
 the password to these commands via stdin.
 
-Alternatively, the downloaders accept assembly accessions (NCBI) or genome codes
-(JGI) directly:
+Alternatively, `-i` accepts a newline-delimited file of genome codes (JGI) or
+assembly/BioSample accessions (NCBI):
 
 `jgiGenomeCodes.txt`
 
@@ -421,6 +421,11 @@ Acain1
 SAMN15352002
 SAMN06205226
 SAMN02744098
+```
+
+```bash
+mycotools download jgi -i jgiGenomeCodes.txt -t -e
+mycotools download ncbi -i ncbiBioSamples.txt -t
 ```
 
 ### Downloading NCBI SRA reads
@@ -726,7 +731,7 @@ mycotools cluster fasta -f <FASTA> -m 0.2 -x 0.3 \
 
 ## Gene cluster phylogenetic and synteny analysis
 
-<img align="left" src="https://github.com/xonq/mycotools/blob/master/misc/crap_example.png?raw=true" alt="Extracted clade of CRAP pipeline" height="450" width="578">
+<img align="left" src="https://raw.githubusercontent.com/xonq/mycotools/master/misc/crap_example.png" alt="Extracted clade of CRAP pipeline" height="450" width="578">
 
 CRAP — adapted and expanded from the
 [Slot & Rokas implementation](https://doi.org/10.1016/j.cub.2010.12.020) —
@@ -896,4 +901,4 @@ mycotools homology db -d <MTDB> -a hmmsearch -q scos.hmm -m 1
 mycotools phylo tree -i homology_db_<YYYYmmdd>/fastas -p -c <CPUS>
 ```
 
-<img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/ablogo.png">
+<img align="right" src="https://raw.githubusercontent.com/xonq/mycotools/master/misc/ablogo.png">

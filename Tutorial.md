@@ -1,87 +1,83 @@
-# OVERVIEW
+# Overview
 
-This guide is a brief workshop to gain hands-on experience using Mycotools.
-The following commands were executed with respect to the reference MycotoolsDB
-contained within the `test/` directory of the [Mycotools
-repo](https://github.com/xonq/mycotools).
-Full descriptions of the scripts can be reviewed using their help menu
-(`-h`/`--help`) and/or reviewing the [usage
+This guide is a brief workshop for gaining hands-on experience with Mycotools.
+The following commands were executed against the reference MycotoolsDB in the
+`test/` directory of the [Mycotools
+repo](https://github.com/xonq/mycotools). Full descriptions of each command are
+available from its help menu (`-h`/`--help`) and in the [usage
 guide](https://github.com/xonq/mycotools/wiki/Usage).
 
-> ⚠️ **NOTE:** Several commands have changed as of Mycotools v2+. Database
-> utilities that were once standalone scripts are now `mtdb` subcommands (e.g.
-> `update_mtdb` → `mtdb update`, `extract_mtdb` → `mtdb extract`), and accession
-> retrieval is now nested under `mtdb accession <FORMAT>` (e.g. `acc2fa` →
-> `mtdb accession fa`, `acc2locus` → `mtdb accession locus`). If a command below
-> does not behave as expected, confirm the current invocation in the [usage
-> guide](https://github.com/xonq/mycotools/wiki/Usage) and via the command's own
-> `-h`/`--help` menu.
+> **Note:** Mycotools v2 consolidated the former standalone scripts under two
+> commands — `mtdb` for the database and `mycotools` for analysis. The old names
+> (`fa2tree`, `db2search`, …) still forward for one transition release, but print
+> a deprecation notice. If a command does not behave as expected, confirm the
+> current invocation with `-h` or in the [usage
+> guide](https://github.com/xonq/mycotools/wiki/Usage).
 
-<br /><br />
+---
 
-# VIDEO
+# Video
 
-[![Tutorial](https://github.com/xonq/mycotools/blob/master/misc/tutorial.png)](https://www.youtube.com/watch?v=5FVbRDy-nBU)
+[![Tutorial](https://raw.githubusercontent.com/xonq/mycotools/master/misc/tutorial.png)](https://www.youtube.com/watch?v=5FVbRDy-nBU)
 
-<br /><br />
+---
 
-# WORKSHOP
+# Workshop
 
 ## Prerequisites
 
-- A UNIX/Linux command-line environment. Mycotools is deveoped for Linux,
-  though it should be compatible with UNIX-based BASH environments, Linux
-  virtual machines, and potentially Windows Subsystem for Linux. UNFORTUNATELY, MACS
-  THAT USE THE NEW M* SERIES CPUS DO NOT HAVE NATIVE PACKAGE SUPPORT FOR MANY OF THE
-  DEPENDENCIES. If you are using a Mac that has an Intel CPU, you will need to 
-  switch to BASH as your default shell by opening a terminal and running: `chsh -s /bin/bash`
-- [Install Mycotools](https://github.com/xonq/mycotools/blob/master/README.md#install) using miniconda3 as an environment manager
-- [Install FigTree](https://github.com/rambaut/figtree/releases) for
-  phylogenetic tree viewing
+- A UNIX/Linux command-line environment. Mycotools is developed for Linux, though
+  it should be compatible with UNIX-based BASH environments, Linux virtual
+  machines, and potentially Windows Subsystem for Linux.
+  > ⚠️ Macs with the M\* series CPUs do not have native package support for many
+  > of the dependencies. On an Intel Mac, switch to BASH as your default shell:
+  > `chsh -s /bin/bash`
+- [Install Mycotools](https://github.com/xonq/mycotools/wiki/Install) using
+  miniconda3 as an environment manager
+- [Install FigTree](https://github.com/rambaut/figtree/releases) for viewing
+  phylogenetic trees
 - Basic bash shell navigation knowledge
 - [Setup an NCBI account](https://account.ncbi.nlm.nih.gov/)
 - [Setup a JGI account](https://signon.jgi.doe.gov/signon) and review the
-  use-restricted data [terms and conditions](https://jgi.doe.gov/user-programs/pmo-overview/policies/legacy-data-policies/)
-
-<br />
+  use-restricted data [terms and
+  conditions](https://jgi.doe.gov/user-programs/pmo-overview/policies/legacy-data-policies/)
 
 ### Optional
 
-- Install Clinker in your activated Mycotools environment (`conda activate
-  mycotools`) via `conda install clinker-py -c conda-forge -c bioconda`
-- Install OrthoFinder in your activated Mycotools environment via `conda
-  install orthofinder -c bioconda`
+Install the following in your activated Mycotools environment (`conda activate
+mycotools`):
 
-<br /><br />
+```bash
+conda install clinker-py -c conda-forge -c bioconda
+conda install orthofinder -c bioconda
+```
 
 ## Setup the project directory
-One of the best habits while programming is to make clean,
-organized directory hierarchies for projects. I personally recommend starting
-an overarching `projects` directory, and any subdirectories titled
-`<PROJECT_NAME>_YYYYmm` where `YYYYmm` is the year and month. Navigate
-somewhere you want to start your directories (Desktop or Home) and initialize
-the hierarchy:
+
+One of the best habits while programming is to make clean, organized directory
+hierarchies for projects. I recommend an overarching `projects` directory with
+subdirectories titled `<PROJECT_NAME>_YYYYmm`, where `YYYYmm` is the year and
+month. Navigate somewhere you want to start your directories (Desktop or Home)
+and initialize the hierarchy:
 
 ```bash
 mkdir <PROJECT_DIR>/mycotools_<YYYYmm>
 cd <PROJECT_DIR>/mycotools_<YYYYmm>
 ```
 
-<br />
-
 ## Download the reference database
+
 ```bash
 curl -o reference.mtdb https://raw.githubusercontent.com/xonq/mycotools/master/test/reference.mtdb
 ```
 
-<br />
+## Initialize a MycotoolsDB from a reference dataset
 
-## Initializing a MycotoolsDB (MTDB) from a reference dataset (.mtdb file)
-There are multiple ways to initialize a Mycotools database (MTDB): from a de
-novo assimilation of publicly available data (`mtdb update -i <INIT_DIR>`);
-from a spreadsheet of metadata referencing local genomes (`mtdb update -i
-<INIT_DIR> --predb <PREDB.tsv>`); or from a reference MTDB file that contains
-publicly available assembly accessions. We will implement a reference.
+There are multiple ways to initialize a MycotoolsDB (MTDB): from a de novo
+assimilation of publicly available data (`mtdb update -i <INIT_DIR>`); from a
+spreadsheet of metadata referencing local genomes (`mtdb update -i <INIT_DIR>
+--predb <PREDB.tsv>`); or from a reference `.mtdb` file that contains publicly
+available assembly accessions. We will implement a reference.
 
 ```bash
 # access mycotools by making sure your environment is activated
@@ -91,16 +87,13 @@ conda activate mycotools
 mtdb update -i <PROJECT_DIR>/mycotools_<YYYYmm>/ -r reference.mtdb
 ```
 
-<br />
+## Add a local genome to the database
 
-## Add a local genome to this database
-If you have your own genomes, we can add those to the database by filling out a
-spreadsheet of metadata that references those genomes. In this example, we will
-add a local genome that we've acquired from JGI - note that Mycotools can
-automatically assimilate JGI genomes by initializing the database with `mtdb
-update -i <INIT_DIR>`, but that will take quite some time. So we will take one genome for this
-example. We will need both an assembly and a `gff3` annotation file to add a
-genome to the database.
+Your own genomes are added by filling out a spreadsheet of metadata that
+references them. Both an assembly and a `gff3` annotation are required. In this
+example, we will add a single genome acquired from JGI — Mycotools can
+automatically assimilate all JGI genomes via `mtdb update -i <INIT_DIR>`, but
+that takes quite some time.
 
 ```bash
 # make a directory to run these commands
@@ -108,13 +101,12 @@ mkdir jgi_dwnld_<YYYYmm>
 cd jgi_dwnld_<YYYYmm>
 
 # download the assembly and gff of a MycoCosm accession
-jgiDwnld -i Ustbr1 -a -g
+mycotools download jgi -i Ustbr1 -a -g
 ```
 
-This script will output a `predb` file that is ready for assimilating into the
-database. If you wanted to add your own genomes, you would fill out one of
-these files manually by generating a blank copy via `mtdb predb > predb.tsv`,
-then running the following commands as we will here:
+This outputs a `predb` file that is ready for assimilation into the database. To
+add your own genomes, you would fill out one of these files manually — generate a
+blank copy via `mtdb predb > predb.tsv` — then run the same commands we run here:
 
 ```bash
 # curate the data via mtdb predb
@@ -124,77 +116,72 @@ mtdb p Ustbr1.predb.tsv
 mtdb u -a predb_<YYYYmmdd>/predb.mtdb
 ```
 
-Now we can check if the file was added by querying the genome code from the
-database:
+Now we can check whether the file was added by querying its genome code:
 
 ```bash
 mtdb ustbro1
 ```
 
-<br />
+## A note on the `mtdb` command
 
-## A note on the `mtdb` database command
-`mtdb` is a command that controls your interface to generated MTDBs. You can have
-different *primary* MTDBs for different projects by initializing different
-databases, and/or you can have a large primary database and interact with subsets
-of it/
+`mtdb` controls your interface to generated MTDBs. You can maintain different
+*primary* MTDBs for different projects by initializing separate databases, and/or
+keep one large primary database and interact with subsets of it.
 
-To print the path of the primary database you are linked to, simply run:
+To print the path of the primary database you are linked to:
 
 ```bash
 mtdb
 ```
 
-That's it! Now, we can interface with that primary data using some basic shell
-wizardy, e.g. to preview the contents of the primary MTDB:
+That's it! We can now interface with that primary data using some basic shell
+wizardry, e.g. to preview the contents of the primary MTDB:
 
 ```bash
 cat $(mtdb)
 ```
 
-Now, if you want to interface with a subset of your primary MTDB we can
-*extract* the particular genomes of interest:
+To interface with a subset of the primary MTDB, *extract* the genomes of
+interest:
 
 ```bash
 # extract a database of Ustilago genomes
 mtdb extract -l Ustilago > ust.mtdb
 ```
 
-<br />
-
 ## Obtain basic genome and annotation measurements
-Let's get into some computational biology! We will start by obtaining some
-basic annotation statistics regarding what is in the database. 
+
+Let's get into some computational biology! We will start by obtaining basic
+annotation statistics for what is in the database.
 
 ```bash
 # return to the main project directory if you have not
 cd <PROJECT_DIR>/mycotools_<YYYYmm>
 
 # obtain annotation statistics from the primary MTDB
-annotationStats $(mtdb) > annotation_stats.tsv
+mycotools stats annotation $(mtdb) > annotation_stats.tsv
 ```
 
-Now you can open that `.tsv` file in whatever spreadsheet software/command-line
-text editor you prefer. We can also run a similar analysis for the assemblies:
+You can open that `.tsv` in whatever spreadsheet software or command-line text
+editor you prefer. We can run a similar analysis for the assemblies:
 
 ```bash
-assemblyStats $(mtdb) > assembly_stats.tsv
+mycotools stats assembly $(mtdb) > assembly_stats.tsv
 ```
 
-Both `annotationStats` and `assemblyStats` can be ran referencing a single
-genome `.gff3` or `.fna` respectively IF they have been curated into an MTDB.
-
-<br />
+Both commands can also be run against a single genome `.gff3` or `.fna`
+respectively, IF it has been curated into an MTDB.
 
 ## Circumscribe genes into homology groups and identify single-copy orthologs
+
 It is often useful to group genes into homology groups for downstream analyses.
 Single-copy orthologs (SCOs) are a particular type of homology group that is
-useful for phylogenetic reconstruction because SCO evolution is assumed to be
-congruent with the evolution of the species. A robust automated method of 
-SCO determination is OrthoFinder,
-but we can more swiftly circumscribe homology groups and identify putative SCOs
-using a faster algorithm, `MMseqs cluster`, implemented in `db2hgs` of the
-Mycotools suite. Let's run a phylogenetic analysis on a subset of our genomes.
+useful for phylogenetic reconstruction, because SCO evolution is assumed to be
+congruent with the evolution of the species. OrthoFinder is a robust automated
+method of SCO determination, but we can more swiftly circumscribe homology groups
+and identify putative SCOs using a faster algorithm, `MMseqs cluster`, implemented
+in `mycotools cluster db`. Let's run a phylogenetic analysis on a subset of our
+genomes.
 
 ```bash
 # extract the lineages we want
@@ -203,22 +190,19 @@ mtdb e -l Puccinia >> tree.mtdb
 mtdb e -l Trichoderma >> tree.mtdb
 mtdb e -l Psilocybe >> tree.mtdb
 
-db2hgs -d tree.mtdb
+mycotools cluster db -d tree.mtdb
 ```
 
-<br />
-
 ## Reconstruct a multigene species phylogeny
+
 A phylogenomic tree is a phylogenetic analysis of a group of genomes that
-incorporates an arbitrary minimum number of genes. There are multiple methods
-for reconstructing a phylogenomic tree, and Mycotools implements the multigene
-partition method. This method essentially determines the best-fit evolutionary
-model for each SCO, concatenates an alignment of all SCOs in the dataset, and
-then reconstructs a maximum-likelihood phylogenomic tree by applying the best-fit evolutionary
-model to each individual gene partion. A general rule-of-thumb is
-the more tractable genes we have to construct a phylogenomic tree, the better.
-We have quite a few, and it would be ideal to use them all!... but we don't
-have time, so let's work with a subset by copying them to a new folder:
+incorporates an arbitrary minimum number of genes. Mycotools implements the
+multigene partition method, which determines the best-fit evolutionary model for
+each SCO, concatenates an alignment of all SCOs in the dataset, and reconstructs a
+maximum-likelihood phylogenomic tree by applying the best-fit model to each
+individual gene partition. As a general rule-of-thumb, the more tractable genes
+we have, the better — we have quite a few, and it would be ideal to use them
+all!... but we don't have time, so let's work with a subset:
 
 ```bash
 # make a folder for single copy genes
@@ -230,108 +214,103 @@ for i in $(ls cluster_db_<YYYYmmdd>/single_copy_genes/ | head -3)
 done
 
 # run the tree building pipeline
-fa2tree -i sco_<YYYYmm>/ --partition
+mycotools phylo tree -i sco_<YYYYmm>/ --partition
 ```
 
-When complete, we will open the `concatenated.nex.contree` file in the
-resulting `phylo_tree_<YYYYmmdd>` directory in FigTree, which is the consensus
-tree with 1000 ultrafast bootstrap replicates. 
+When complete, open `concatenated.nex.contree` — the consensus tree with 1000
+ultrafast bootstrap replicates — from the resulting `phylo_tree_<YYYYmmdd>`
+directory in FigTree.
 
-What you will note is that the tips are labeled with the ome code - but we
-probably want to see the actual genus, species, and strain names, right?! Let's
-convert the phylogenomic tree from genome code tips to full names:
+You will note that the tips are labeled with the ome code, but we probably want
+to see the actual genus, species, and strain names. Let's convert the tips from
+genome codes to full names:
 
 ```bash
-ome2name phylo_tree_<YYYYmmdd>/concatenated.nex.contree o \
+mycotools rename phylo_tree_<YYYYmmdd>/concatenated.nex.contree o \
   > phylo_tree_<YYYYmmdd>/full_name.newick
 ```
 
-Go ahead and open this one in FigTree, and let's glance at how well supported
-this phylogeny is.
-
-<br />
+Go ahead and open this one in FigTree, and let's glance at how well supported the
+phylogeny is.
 
 ## Reconstruct the evolution of a gene of interest
-Horizontal transfer, gene duplication,
-convergence, and gene loss all lead to discordance between the species and
-gene evolution. So to study a gene's evolution, we have to reconstruct a
-phylogeny of it - let's study the evolution a gene associated with nitrate
-assimilation in our dataset.
 
-First, we need to identify homologs of this gene across our database. We will
-do this by implementing a BLAST search of the protein sequence. We obtain the
-protein sequence using a handy command, `mtdb accession fa`.
+Horizontal transfer, gene duplication, convergence, and gene loss all lead to
+discordance between species and gene evolution. To study a gene's evolution, we
+therefore have to reconstruct a phylogeny of it — let's study a gene associated
+with nitrate assimilation in our dataset.
+
+First, we need to identify homologs of this gene across our database via a BLAST
+search of the protein sequence, which we obtain using `mtdb accession fa`.
 
 ```bash
 # extract the protein accession of interest
 mtdb accession fa -a ustbro1_1795 > ustbro1_1795.faa
 
 # run a blast search on this gene against the primary MTDB
-db2search -a blastp -q ustbro1_1795.faa -e 2
+mycotools homology db -a blastp -q ustbro1_1795.faa -e 2
 ```
 
-With the BLAST results in hand, we can now build a phylogeny of the outputted
-`.fasta` file of homologs. First, we will move the phylogenomic analysis to a
-different directory so `fa2tree` doesn't output to the same place because the
-date is the same. This time we will use FastTree to expedite tree
-building at the cost of some quality:
+With the BLAST results in hand, we can build a phylogeny from the outputted
+`.fasta` of homologs. First we move the phylogenomic analysis to a different
+directory, so the tree builder doesn't output to the same place because the date
+is the same. This time we will use FastTree to expedite tree building at the cost
+of some quality:
 
 ```bash
 # move the phylogenomic directory
 mv phylo_tree_<YYYYmmdd> phylogenomic_<YYYYmmdd>/
 
 # run the single gene phylo
-fa2tree -i homology_db_<YYYYmmdd>/fastas/ustbro1_1795.search.fa -f
+mycotools phylo tree -i homology_db_<YYYYmmdd>/fastas/ustbro1_1795.search.fa -f
 ```
 
 Now, we can view this tree in FigTree.
 
-<br />
-
 ## Visualize the evolution of a gene cluster/syntenic locus
+
 Oftentimes, phenotypes are derived from multiple genes that are proximal to one
-another in the linear genome. Therefore, studying the evolution of a locus from 
-both a gene-by-gene and locus-wide (shared synteny) perspective can be
-important for understanding the evolution a phenotype.
+another in the linear genome. Studying the evolution of a locus from both a
+gene-by-gene and a locus-wide (shared synteny) perspective can therefore be
+important for understanding the evolution of a phenotype.
 
 For this example, we will look at the nitrate assimilation gene cluster, which
-encodes three genes that import extracellular nitrate and reduce it
-to intracellular ammonium as a nitrogen source.
+encodes three genes that import extracellular nitrate and reduce it to
+intracellular ammonium as a nitrogen source.
 
-The Cluster Reconstruction and phylogenetic Analysis Pipeline (CRAP)
-facilitates swiftly analyzing the evolution of a gene cluster. We can 
-implement this pipeline by first extracting a representative nitrate assimilation 
-locus, then inputting it into the CRAP pipeline:
+The Cluster Reconstruction and phylogenetic Analysis Pipeline (CRAP) facilitates
+swiftly analyzing the evolution of a gene cluster. We implement it by first
+extracting a representative nitrate assimilation locus, then inputting it into the
+pipeline:
 
 ```bash
 # extract a locus of interest, and store in a file
 mtdb accession locus -a ustbro1_1795 -p 1 > nitrate_cluster.txt
 
 # run the CRAP analysis
-crap -q nitrate_cluster.txt -s blastp
+mycotools phylo crap -q nitrate_cluster.txt -s blastp
 ```
 
-Once complete, we will see `.svg` files in the output directory,
-`crap_<YYYYmmdd>` that contain phylogenies of the nitrate assimilation genes,
-with synteny diagrams of the individual genes extracted applied to each tip.
-
-<br />
+Once complete, the output directory `phylo_crap_<YYYYmmdd>` contains `.svg` files
+of the nitrate assimilation gene phylogenies, with synteny diagrams of the
+individual genes extracted applied to each tip.
 
 ## Create GenBanks of loci for a visually appealing synteny analysis
+
 We can also make more visually appealing synteny diagrams that depict percent
-identity through Clinker. I built the CRAP pipeline to output the most similar
-loci to the query sequence, and we can invoke this option by having CRAP rerun
-off the initial results referencing the initial output directory. This is the
-general way for resuming Mycotools scripts.
+identity through Clinker. CRAP outputs the most similar loci to the query
+sequence; we invoke this option by having CRAP rerun off the initial results,
+referencing the initial output directory. This is the general way of resuming
+Mycotools commands.
 
 ```bash
 # rerun a Mycotools command referencing a previous output directory
-crap -q nitrate_cluster.txt -s blastp --loci -o crap_<YYYYmmdd>
+mycotools phylo crap -q nitrate_cluster.txt -s blastp --loci -o phylo_crap_<YYYYmmdd>
 ```
 
-There should now be a subdirectory, `loci/`, that contains the most similar
-loci, and we want to generate GenBanks of these loci to run Clinker. So let's
-make a directory in our main project folder:
+There should now be a `loci/` subdirectory containing the most similar loci, and
+we want to generate GenBanks of these loci to run Clinker. Let's make a directory
+in our main project folder:
 
 ```bash
 mkdir clinker_<YYYYmmdd>
@@ -340,8 +319,10 @@ mkdir clinker_<YYYYmmdd>
 Then generate GenBanks of each locus file using some basic BASH scripting:
 
 ```bash
-for i in crap_<YYYYmmdd>/loci/*txt; do o=$(basename ${i} .txt); mtdb accession gbk -i ${i}
-> clinker_<YYYYmmdd>/${o}.gbk; done
+for i in phylo_crap_<YYYYmmdd>/loci/*txt; do
+    o=$(basename ${i} .txt)
+    mtdb accession gbk -i ${i} > clinker_<YYYYmmdd>/${o}.gbk
+done
 ```
 
 We can now run Clinker on this dataset:
@@ -351,16 +332,14 @@ cd clinker_<YYYYmmdd>
 clinker ./ -p nitrate_assimilation.html
 ```
 
-<br />
-
 ## Integrate external software using Mycotools data extraction
-We previously circumscribed homologous gene groups using a script that
-implements `MMseqs2 cluster`, which is a fairly crude method. OrthoFinder is a
-much more robust method for circumscribing genes into orthologous
-gene groups (orthogroups) that are approximately set with respect to the most
-recent common ancestral genome of the dataset. OrthoFinder is not built into Mycotools
-yet, though we can implement it - and other external scripts - by acquiring the
-necessary files.
+
+We previously circumscribed homologous gene groups using `MMseqs2 cluster`, which
+is a fairly crude method. OrthoFinder is a much more robust method for
+circumscribing genes into orthologous gene groups (orthogroups) that are
+approximately set with respect to the most recent common ancestral genome of the
+dataset. OrthoFinder is not built into Mycotools yet, though we can implement it —
+and other external software — by acquiring the necessary files.
 
 ```bash
 # make your OrthoFinder analysis directory
@@ -369,25 +348,24 @@ cd orthofinder_<YYYYmmdd>/
 
 # extract the proteomes you need for an analysis, referencing a MycotoolsDB we
 # extracted previously
-db2files -p -d ../tree.mtdb
+mtdb files -p -d ../tree.mtdb
 ```
 
-This will generate a folder of proteome fastas, `faa/`, that we can now
-reference. Note this folder contains "symlinked" files, which are essentially
-empty links to the original file. Therefore, editing these files will edit the
-initial files in the database. If you want to make hard copies of the files,
-append the `--hard` flag to the `db2files` command.
+This generates a folder of proteome fastas, `faa/`. Note that it contains
+"symlinked" files, which are essentially empty links to the original file;
+editing them therefore edits the files in the database. To make hard copies,
+append the `--hard` flag to the `mtdb files` command.
 
 ```bash
 orthofinder -f faa/
 ```
 
-If your dataset is small enough then I recommend implementing
-OrthoFinder over `db2hgs`
+If your dataset is small enough, I recommend implementing OrthoFinder over
+`mycotools cluster db`.
 
-<br /><br /><br />
+---
 
-# REFERENCES
+# References
 
 BioPython:
 Chapman, B. & Chang, J. Biopython: Python Tools for Computational Biology. SIGBIO Newsl. 20, 15–19 (2000).

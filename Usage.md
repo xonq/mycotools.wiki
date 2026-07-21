@@ -856,7 +856,7 @@ Build a multi-gene partition phylogenomic tree from the inferred single-copy
 orthologs:
 
 ```bash
-mycotools phylo tree -p -i db2hgs_<YYYYmmdd>/single_copy_genes/ -c <CPUS>
+mycotools phylo tree -p -i cluster_db_<YYYYmmdd>/single_copy_genes/ -c <CPUS>
 ```
 
 ### Phylogenomic tree from near single-copy genes
@@ -876,13 +876,13 @@ Use the HMMs of the near single-copy genes to identify the best hits in your
 genomes:
 
 ```bash
-mycotools homology db -a hmmsearch -q db2hgs_<YYYYmmdd>/hmm/*hmm -d <MTDB> -m 1
+mycotools homology db -a hmmsearch -q cluster_db_<YYYYmmdd>/hmm/*hmm -d <MTDB> -m 1
 ```
 
 Build a phylogenomic tree from the best-hits output:
 
 ```bash
-mycotools phylo tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
+mycotools phylo tree -i homology_db_<YYYYmmdd>/fastas -p -c <CPUS>
 ```
 
 ### Phylogenomic tree from predetermined near single-copy genes
@@ -893,7 +893,7 @@ for the best hit of each in your dataset:
 ```bash
 wget https://raw.githubusercontent.com/xonq/mycotools/master/test/scos.hmm
 mycotools homology db -d <MTDB> -a hmmsearch -q scos.hmm -m 1
-mycotools phylo tree -i db2search_<YYYYmmdd>/fastas -p -c <CPUS>
+mycotools phylo tree -i homology_db_<YYYYmmdd>/fastas -p -c <CPUS>
 ```
 
 <img align="right" src="https://gitlab.com/xonq/mycotools/-/raw/master/misc/ablogo.png">

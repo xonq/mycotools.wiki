@@ -76,15 +76,20 @@ an established MTDB, see
 
 ### De novo initialization
 
-**Fungi.** To initialize a curated database of all NCBI and MycoCosm (JGI) fungal
+**Fungi.** To initialize a curated database of all NCBI fungal
 genomes:
 
 ```bash
 mtdb update -i <INIT_DIR>
 ```
 
-> JGI downloading is throttled to one file per minute, so initialization takes
-> multiple days. It can be resumed with `-r YYYYmmdd`.
+> To include MycoCosm (JGI) genomes, append `--mycocosm` to the above command. JGI requires obtaining a [session token](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/api-tutorial?authuser=0#h.x3ip0t5de8fn) and is throttled to one file per minute. Additionally, most MycoCosm genomes
+> must first be restored from JGI's [tape
+> archive](https://github.com/xonq/mycotools/wiki/MycotoolsDB#tape-archive), so
+> initialization takes multiple days. It can be resumed with `-r YYYYmmdd`.
+> By default the update waits as long as JGI needs to stage each genome; append
+> `--tape_wait <MINUTES>` to cap that wait and leave the stragglers for the next
+> run. These stragglers can be obtained by updating the database after the tape files have been retrieved from JGI's servers and before they are removed. Between one and two days ought to be sufficient. Generally, we recommend sticking to just NCBI if possible because JGI's ongoing modifications and API access difficulties have made it difficult to maintain error-free access.
 
 **Bacteria, plants, animals, archaea.** To initialize a curated database of NCBI
 genomes from other kingdoms/superkingdoms:
@@ -185,7 +190,7 @@ mtdb -i <DATABASE_BASE_DIR>
 
 ## Managing
 
-To encrypt a local copy of your NCBI and JGI passwords for fast access:
+To encrypt a local copy of your NCBI and JGI API keys for fast access:
 
 ```bash
 mtdb manage -p
@@ -399,6 +404,14 @@ mycotools download ncbi -i aspergillus.mtdb -t
 ```
 
 To unzip the results, run `gunzip <FILETYPE>/*.gz`.
+
+> Most MycoCosm files must first be restored from JGI's [tape
+> archive](https://github.com/xonq/mycotools/wiki/MycotoolsDB#tape-archive).
+> `mycotools download jgi` requests the restore and waits on each genome in
+> turn; add `-s` to instead skip tape-archived genomes and circle back to them
+> after every genome has been visited, which is much faster for large inputs.
+> Either way it waits indefinitely by default — `-w <MINUTES>` caps the wait per
+> genome.
 
 To submit as a job (not recommended), create an encrypted MycotoolsDB passkey via
 [`mtdb manage`](https://github.com/xonq/mycotools/wiki/Usage#managing) and pass

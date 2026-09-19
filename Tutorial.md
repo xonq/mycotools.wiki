@@ -104,6 +104,11 @@ cd jgi_dwnld_<YYYYmm>
 mycotools download jgi -i Ustbr1 -a -g
 ```
 
+> If this appears to hang, the files are most likely on JGI's [tape
+> archive](https://github.com/xonq/mycotools/wiki/MycotoolsDB#tape-archive).
+> Mycotools has already requested them and will download them as soon as JGI
+> stages them, which usually takes minutes to hours.
+
 This outputs a `predb` file that is ready for assimilation into the database. To
 add your own genomes, you would fill out one of these files manually — generate a
 blank copy via `mtdb predb > predb.tsv` — then run the same commands we run here:

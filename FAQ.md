@@ -8,8 +8,7 @@ No — Mycotools requires that an annotation accompanies an assembly.
 
 Currently, Mycotools removes GFF entries whose type field falls outside the set
 outlined in the [MTDB
-standard](https://github.com/xonq/mycotools/wiki/MycotoolsDB). Curation will be
-reworked to generally accommodate non-gene-derived GFF types.
+standard](https://github.com/xonq/mycotools/wiki/MycotoolsDB).
 
 ## Does Mycotools comprehensively remove duplicate genomes?
 
@@ -19,6 +18,19 @@ two sites. For example, "Fibularhizoctonia" at GenBank will not be dereplicated
 with "Fibulorhizoctonia" from JGI.
 
 A manually curated dereplication file is planned to handle these entries.
+
+## Why is a JGI download stuck on "awaiting tape restore"?
+
+Most MycoCosm files live on tape, not disk, and JGI must stage them before they
+can be downloaded. Mycotools requests the restore automatically and downloads
+each genome as soon as it is staged — usually minutes to hours later. This is
+not an error, and nothing is lost by leaving it running.
+
+If you would rather not wait, give up on a genome after a set number of minutes
+via `--tape_wait <MINUTES>` (`mtdb update`) or `-w <MINUTES>`
+(`mycotools download jgi`). Abandoned genomes are not blacklisted; the next run
+retries them, and by then JGI has usually staged them. See [tape
+archive](https://github.com/xonq/mycotools/wiki/MycotoolsDB#tape-archive).
 
 ## Some genomes are mislabeled — is there a way to correct their taxonomy?
 

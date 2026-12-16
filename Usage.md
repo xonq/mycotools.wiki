@@ -83,7 +83,7 @@ genomes:
 mtdb update -i <INIT_DIR>
 ```
 
-> To include MycoCosm (JGI) genomes, append `--mycocosm` to the above command. JGI requires obtaining a [session token](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/api-tutorial?authuser=0#h.x3ip0t5de8fn) and is throttled to one file per minute. Additionally, most MycoCosm genomes
+> To include MycoCosm (JGI) genomes, append `--mycocosm` to the above command. JGI requires obtaining a [session token](https://sites.google.com/lbl.gov/data-portal-help/home/tips_tutorials/api-tutorial?authuser=0#h.x3ip0t5de8fn) and is throttled to one file per minute. Session tokens time out, so a long run can start failing with `HTTP 401` partway through; store or refresh the token with `mtdb manage -s --jgi_token` (see [managing](https://github.com/xonq/mycotools/wiki/Usage#managing)). Additionally, most MycoCosm genomes
 > must first be restored from JGI's [tape
 > archive](https://github.com/xonq/mycotools/wiki/MycotoolsDB#tape-archive), so
 > initialization takes multiple days. It can be resumed with `-r YYYYmmdd`.
@@ -190,19 +190,43 @@ mtdb -i <DATABASE_BASE_DIR>
 
 ## Managing
 
-To encrypt a local copy of your NCBI and JGI API keys for fast access:
+To store a local copy of your NCBI API key for fast access, either encrypt it
+behind a MycotoolsDB password (`-p`) or store it unencrypted with owner-only
+permissions (`-s`):
 
 ```bash
-mtdb manage -p
+mtdb manage -p    # encrypted; commands prompt for the password
+mtdb manage -s    # unencrypted (chmod 600); no password needed
 ```
 
-This is required to submit jobs for commands that need passwords. Such commands
-(for example `mtdb update`) receive the password from stdin:
+A JGI session token, required for MycoCosm, is only stored when you ask for it
+with `--jgi_token`. Pass the token outright (with or without its `Bearer `
+prefix), or leave it blank to be prompted for it:
+
+```bash
+mtdb manage -s --jgi_token <TOKEN>
+mtdb manage -p --jgi_token    # prompts for the token
+```
+
+Running `mtdb manage -p` or `-s` without `--jgi_token` stores no JGI token, and
+replaces any token stored previously.
+
+> **WARNING: JGI session tokens time out.** Once the stored token expires,
+> MycoCosm requests fail with `HTTP 401`, including partway through a
+> long-running `mtdb update`, where genomes still waiting on a
+> [tape restore](https://github.com/xonq/mycotools/wiki/MycotoolsDB#tape-archive)
+> can no longer be downloaded. Refresh the stored token before each MycoCosm
+> update by rerunning `mtdb manage` with `--jgi_token`, or pass a fresh token
+> directly with `mtdb update --jgi_token <TOKEN>`.
+
+An encrypted store is required to submit jobs for commands that need
+credentials. Such commands (for example `mtdb update`) read the password from
+stdin:
 
 ```bash
 read -s PASSWORD
 # <type password>
-printf '{"username":"myname","password":"%s"}' "$PASSWORD" | mtdb update -u
+printf '%s\n' "$PASSWORD" | mtdb update -u
 ```
 
 ## Querying
